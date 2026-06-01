@@ -60,6 +60,13 @@ class Plugin {
 	private ?Block $block = null;
 
 	/**
+	 * GitHub updater.
+	 *
+	 * @var Github_Updater|null
+	 */
+	private ?Github_Updater $updater = null;
+
+	/**
 	 * Register WordPress hooks.
 	 *
 	 * @return void
@@ -70,6 +77,10 @@ class Plugin {
 		// The block is registered in all contexts (incl. REST) for ServerSideRender.
 		add_action( 'init', array( $this->get_block(), 'register' ) );
 		add_action( 'wp_enqueue_scripts', array( $this->get_frontend(), 'register_assets' ) );
+
+		// Serve plugin updates from GitHub Releases (also runs under WP-Cron,
+		// so it is registered outside the is_admin() guard).
+		$this->get_updater()->register();
 
 		if ( is_admin() ) {
 			// Settings must exist before admin_init so it can handle form saves.
@@ -184,5 +195,18 @@ class Plugin {
 		}
 
 		return $this->block;
+	}
+
+	/**
+	 * Get the GitHub updater (lazy-loaded).
+	 *
+	 * @return Github_Updater
+	 */
+	public function get_updater(): Github_Updater {
+		if ( is_null( $this->updater ) ) {
+			$this->updater = new Github_Updater();
+		}
+
+		return $this->updater;
 	}
 }

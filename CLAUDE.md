@@ -105,6 +105,7 @@ Types: `feat:` `fix:` `refactor:` `chore:` `docs:` `style:` `test:`
 
 ## Reference Files
 
+- `docs/` — **user- and integrator-facing** documentation (installation, API key setup, shortcode/block reference, hooks, troubleshooting). Keep in sync with code changes that affect attributes, filters, or setup.
 - `dev-notes/00-project-tracker.md` — milestones, roadmap, and key technical decisions
 - `.github/copilot-instructions.md` — portable WordPress coding standards guide
 - `dev-notes/patterns/` — implementation pattern examples (JavaScript, settings API, templates)

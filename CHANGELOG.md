@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.0.0] - 2026-05-29
+## [1.0.0] - 2026-06-01
 
 ### Added
 - Single settings page (Settings → Easy G Maps) storing one Google Maps API key.
@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `easy_g_maps_markers` filter (keyed by `map_name`) for adding markers in code — multi-marker support — and `easy_g_maps_map_args` filter for the full map config.
 - Lazy asset loading: the Google Maps script is only enqueued on pages that contain a map.
 - Theme-overridable container template (`templates/map.php`).
-- Continuous integration (PHPCS + `php -l`) and a tag-triggered release workflow that builds a distribution zip.
+- Self-updates from GitHub Releases: the plugin checks its release feed and installs new versions through the normal WordPress plugin-update screen. Disable per-site with the `easy_g_maps_updater_enabled` filter.
+- A tag-triggered release workflow that builds and attaches the distribution zip each release.
 
 [1.0.0]: https://github.com/headwalluk/easy-g-maps/releases/tag/v1.0.0

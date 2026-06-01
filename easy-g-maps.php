@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || die();
 const EGM_NAME    = 'easy-g-maps';
 const EGM_VERSION = '1.0.0';
 
+define( 'EGM_FILE', __FILE__ );
+define( 'EGM_BASENAME', plugin_basename( __FILE__ ) );
 define( 'EGM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EGM_URL', plugin_dir_url( __FILE__ ) );
 define( 'EGM_ASSETS_URL', trailingslashit( EGM_URL . 'assets' ) );
@@ -38,6 +40,7 @@ require_once EGM_DIR . 'includes/class-renderer.php';
 require_once EGM_DIR . 'includes/class-frontend.php';
 require_once EGM_DIR . 'includes/class-shortcode.php';
 require_once EGM_DIR . 'includes/class-block.php';
+require_once EGM_DIR . 'includes/class-github-updater.php';
 require_once EGM_DIR . 'includes/class-plugin.php';
 
 /**

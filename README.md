@@ -1,89 +1,46 @@
 # Easy G Maps
 
+[![Release](https://img.shields.io/github/v/release/headwalluk/easy-g-maps?sort=semver)](https://github.com/headwalluk/easy-g-maps/releases)
 ![WordPress](https://img.shields.io/badge/WordPress-6.3%2B-21759B?logo=wordpress&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?logo=php&logoColor=white)
 ![License](https://img.shields.io/badge/license-GPLv2%20or%20later-blue)
 
-Easily add Google Maps to WordPress content with a **shortcode** or a **Gutenberg block**. One settings page, one API key — and it works the same across Elementor, GeneratePress, the classic editor, and full block themes.
+Add Google Maps to WordPress content with a **shortcode** or a **Gutenberg block** — one settings page, one API key. It works the same across Elementor, GeneratePress, the classic editor, and full block themes, loads Google Maps only on pages that actually contain a map, and needs no build step.
 
-Built by [Headwall Hosting](https://headwall-hosting.com).
+Built and maintained by [Headwall Hosting](https://headwall-hosting.com).
 
-## Features
+## Who it's for
 
-- **One settings page, one API key** (Settings → Easy G Maps) with a built-in **Test key** button.
-- **Shortcode** `[egm_map]` and a matching **Easy G Map** block — both share a single renderer, so output is identical.
-- **Three ways to locate a map**: a human `address` (geocoded in the browser), explicit `lat`/`lng`, or a Google `place_id`.
-- **Multi-marker capable**: a map starts with one marker, and the `easy_g_maps_markers` filter lets you add more in code, keyed by `map_name`.
-- **Lazy loading**: the Google Maps script is only loaded on pages that actually contain a map.
-- **No build step**: plain PHP/CSS/JS — no npm, no Composer, no bundler.
-
-## Requirements
-
-- WordPress 6.3+
-- PHP 8.0+
-- A Google Maps API key with the **Maps JavaScript API**, **Places API**, and **Geocoding API** enabled. Restrict the key by **HTTP referrer** to your domain in Google Cloud Console. (The key is sent to the browser when a map loads, so it is not a secret — the referrer restriction is what protects it.)
-
-## Usage
-
-### Shortcode
+- **Site owners** who want a map on a page without wrestling with Google's API or a heavyweight plugin — paste a key, drop in `[egm_map address="…"]`, done.
+- **Developers** who want a single, predictable renderer they can hook: add markers in code, reshape the map config, or override the container template.
 
 ```text
 [egm_map address="Trafalgar Square, London" zoom="15" marker_title="We are here"]
-[egm_map lat="51.5034" lng="-0.1276" zoom="16"]
-[egm_map place_id="ChIJ68f-Lil2dkgR-vsB4PII8oA"]
 ```
 
-**Attributes:** `map_name`, `address`, `lat`, `lng`, `place_id`, `zoom`, `height`, `width`, `map_type` (`roadmap`/`satellite`/`hybrid`/`terrain`), `marker` (`yes`/`no`), `marker_title`, `marker_text`, `marker_color`.
+## Documentation
 
-### Block
+Full guides live in **[`docs/`](docs/README.md)**:
 
-Insert the **Easy G Map** block and set the location, map, and marker options in the sidebar. The editor shows a live preview once your API key is saved.
+| Topic | |
+|-------|---|
+| **[Installation](docs/installation.md)** | Requirements, install, update, uninstall |
+| **[Google API key](docs/google-api-key.md)** | Create, enable, and **secure** your key (referrer restriction) |
+| **[Shortcode reference](docs/shortcode.md)** | `[egm_map]` and every attribute |
+| **[Block guide](docs/block.md)** | The Easy G Map block and its sidebar controls |
+| **[Hooks & filters](docs/hooks.md)** | Multi-marker filter, map-config filter, template override |
+| **[Troubleshooting](docs/troubleshooting.md)** | Blank maps, key-test failures, quota errors |
 
-### Adding markers in code (multi-marker)
+## Contributing & internals
 
-Give a map a `map_name`, then add markers to it with the `easy_g_maps_markers` filter:
+- **[CLAUDE.md](CLAUDE.md)** — architecture, conventions, and key technical decisions.
+- **[dev-notes/](dev-notes/00-project-tracker.md)** — milestones, roadmap, and working notes.
+- **[CHANGELOG.md](CHANGELOG.md)** — per-version release notes.
 
-```php
-add_filter(
-	'easy_g_maps_markers',
-	function ( array $markers, string $map_name, array $atts ): array {
-		if ( 'branches' === $map_name ) {
-			$markers[] = array(
-				'address' => '221B Baker Street, London',
-				'title'   => 'North branch',
-				'text'    => 'Open weekends',
-			);
-		}
-		return $markers;
-	},
-	10,
-	3
-);
-```
+This project has **no Composer or npm** — `phpcs`/`phpcbf` are installed globally on the host. Run `phpcs` before committing (config in `phpcs.xml`).
 
-```text
-[egm_map map_name="branches" address="10 Downing Street, London"]
-```
-
-### Theme override
-
-Copy `templates/map.php` into your theme as `easy-g-maps/map.php` to customise the container markup.
-
-## Developer documentation
-
-- [CLAUDE.md](CLAUDE.md) — architecture, conventions, and key decisions
-- [dev-notes/00-project-tracker.md](dev-notes/00-project-tracker.md) — milestones and roadmap
-- [CHANGELOG.md](CHANGELOG.md) — per-version release notes
-
-### Coding standards
-
-`phpcs`/`phpcbf` are installed globally on the host (no Composer in this project). Run `phpcs` before committing — config is in `phpcs.xml`.
-
-### CI / Releases
-
-- **CI** (`.github/workflows/ci.yml`) runs `php -l` and PHPCS on every push and pull request (PHP 8.0 and 8.3). WordPress Coding Standards are installed by cloning them, not via Composer.
-- **Releases** (`.github/workflows/release.yml`) build a clean distribution zip (honouring `.distignore`) and attach it to the GitHub Release when a `v*` tag is pushed.
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds a clean distribution zip (`easy-g-maps.zip`, honouring `.distignore`) and attaches it to the GitHub Release. Installed copies pick that release up automatically via the built-in GitHub updater (`includes/class-github-updater.php`); set the `easy_g_maps_updater_enabled` filter to `false` to pin a site to its current version.
 
 ## License
 
-Licensed under [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html). Maintained by [Headwall Hosting](https://headwall-hosting.com).
+[GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html).

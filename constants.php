@@ -49,6 +49,17 @@ const GOOGLE_MAPS_LIBRARIES = 'places';
 const GOOGLE_MAPS_CALLBACK  = 'egmInitMaps';
 
 // ============================================================================
+// GitHub Updater
+// ============================================================================
+
+// "owner/repo" on GitHub whose Releases are checked for plugin updates.
+const UPDATER_GITHUB_REPO = 'headwalluk/easy-g-maps';
+
+// Transient key + lifetime for the cached "latest release" lookup.
+const UPDATER_CACHE_KEY = 'egm_updater_release';
+const UPDATER_CACHE_TTL = 6 * HOUR_IN_SECONDS;
+
+// ============================================================================
 // Asset Handles
 // ============================================================================
 
