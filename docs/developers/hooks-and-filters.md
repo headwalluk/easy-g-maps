@@ -32,7 +32,7 @@ array(
 );
 ```
 
-> **Note on `color`:** it is carried through to the front end but the current release uses the default Google pin and ignores it. Honouring it needs a custom marker icon; it's tracked as technical debt.
+> **Note on `color`:** it is carried through to the front end but the current release uses the default Google pin and ignores it. Honouring it needs a custom marker icon.
 
 ### Example: add markers to a named map
 
@@ -75,7 +75,7 @@ Modify the **entire** resolved map configuration just before it's emitted into t
 apply_filters( 'easy_g_maps_map_args', array $config, array $atts )
 ```
 
-The `$config` array is what gets JSON-encoded into the map container's `data-egm-map` attribute:
+The `$config` array is what gets JSON-encoded into the map container's `data-egm-map` attribute. If the filter returns something other than an array, the plugin logs an error and uses the unfiltered config.
 
 ```php
 array(
@@ -86,6 +86,7 @@ array(
         'center'    => array( 'lat' => 51.5, 'lng' => -0.12 ), // or null
     ),
     'markers' => array( /* …the post-filter markers… */ ),
+    'size'    => array( 'height' => '400px', 'width' => '100%' ),
 );
 ```
 
@@ -118,29 +119,29 @@ add_filter( 'easy_g_maps_updater_enabled', '__return_false' );
 apply_filters( 'easy_g_maps_updater_enabled', bool $enabled )
 ```
 
-Defaults to `true`. This only governs the update check; it doesn't affect maps.
+Defaults to `true`. This only governs the update check; it doesn't affect maps. Returning `false` also withdraws an update that was already being offered.
 
 ## Overriding the container template
 
-The map container is rendered from `templates/map.php`. To customise the markup, copy that file into your theme as:
+The map container is rendered from `views/map.php`. To customise the markup, copy that file into your theme as:
 
 ```text
 your-theme/easy-g-maps/map.php
 ```
 
-The plugin looks there first (via `locate_template()`) and falls back to its own template if your theme doesn't provide one. Your copy receives:
+The plugin looks there first (via `locate_template()`) and falls back to its own template if your theme doesn't provide one. Your copy receives one variable, `$args`, holding:
 
-- `$config` — the map configuration array (as above).
-- `$atts` — the normalised attributes (including `height`, `width`, `map_name`).
+- `$args['config']` — the map configuration array (as above).
+- `$args['atts']` — the normalised attributes (including `height`, `width`, `map_name`).
 
-Keep the `class="egm-map"` element and the `data-egm-map` attribute intact — the front-end script keys off both to find and initialise maps.
+Keep the `class="egm-map"` element and the `data-egm-map` attribute intact — the front-end script keys off both to find, size and initialise maps.
 
 ## How the front end consumes this
 
 The renderer emits one element per map:
 
 ```html
-<div class="egm-map" style="height:400px;width:100%" data-egm-map='{"mapName":…,"options":{…},"markers":[…]}'></div>
+<div class="egm-map" data-egm-map='{"mapName":…,"options":{…},"markers":[…],"size":{…}}'></div>
 ```
 
-`assets/public/maps.js` reads `data-egm-map`, resolves each marker's position (direct `lat`/`lng`, else `placeId` via Places, else `address` via the Geocoder), builds the map, and wires up info windows. A `MutationObserver` initialises any maps added to the DOM after load — which is what makes the block editor preview and AJAX-loaded content work.
+There is no `style` attribute, so a strict Content Security Policy doesn't block it. `assets/public/maps.js` sets each container's height and width from `size` as soon as it loads; until then the stylesheet gives every map a 400px height. It then reads `data-egm-map`, resolves each marker's position (direct `lat`/`lng`, else `placeId` via Places, else `address` via the Geocoder), builds the map, and wires up info windows. A `MutationObserver` initialises any maps added to the DOM after load — which is what makes the block editor preview and AJAX-loaded content work.

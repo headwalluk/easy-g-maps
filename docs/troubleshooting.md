@@ -54,7 +54,7 @@ Each map needs to be a separate `.egm-map` container — that happens automatica
 ## Markers added via the filter don't show
 
 - Confirm the `map_name` in your filter matches the map's name exactly (set `map_name` on the shortcode/block, or it's auto-named `egm-map-N`).
-- Each added marker needs a resolvable location: `lat`+`lng`, `address`, or `placeId`. See [Hooks & filters](hooks.md).
+- Each added marker needs a resolvable location: `lat`+`lng`, `address`, or `placeId`. See [Hooks & filters](developers/hooks-and-filters.md).
 
 ## Still stuck?
 

@@ -1,33 +1,92 @@
-name: Release
+name: Build Release
 
 on:
   push:
     tags:
-      - 'v*'
-  workflow_dispatch:
+      - 'v*.*.*'
 
 permissions:
   contents: write
 
 jobs:
-  release:
-    name: Build and publish release zip
+  build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      # No Composer / build step: the plugin ships plain PHP/CSS/JS. Build a
-      # clean zip honouring .distignore (dev-notes, .github, phpcs.xml, etc.).
-      - name: Build distribution zip
-        run: |
-          PLUGIN_SLUG=easy-g-maps
-          mkdir -p "build/${PLUGIN_SLUG}"
-          rsync -a --exclude='.git' --exclude='build' --exclude-from='.distignore' ./ "build/${PLUGIN_SLUG}/"
-          ( cd build && zip -r "../${PLUGIN_SLUG}.zip" "${PLUGIN_SLUG}" )
-
-      - name: Publish GitHub release
-        uses: softprops/action-gh-release@v2
+      # Third-party actions are pinned to a commit SHA, with the release it is as a comment.
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          files: easy-g-maps.zip
-          generate_release_notes: true
+          persist-credentials: false
+
+      - name: Get version from tag
+        id: get_version
+        run: |
+          # Remove 'v' prefix from tag (v1.0.0 -> 1.0.0)
+          VERSION=${GITHUB_REF#refs/tags/v}
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          echo "Plugin version: ${VERSION}"
+
+      - name: Verify version numbers agree
+        env:
+          TAG_VERSION: ${{ steps.get_version.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          # A header and constant that disagree make the updater advertise
+          # a permanent phantom update, so refuse to build.
+          HEADER_VERSION=$(sed -n 's/^ \* Version:[[:space:]]*\(.*\)$/\1/p' easy-g-maps.php | head -1 | tr -d '[:space:]')
+          CONSTANT_VERSION=$(sed -n "s/^define( 'EGM_VERSION', '\(.*\)' );[[:space:]]*$/\1/p" easy-g-maps.php | head -1 | tr -d '[:space:]')
+
+          echo "Git tag ................ ${TAG_VERSION}"
+          echo "Plugin header .......... ${HEADER_VERSION}"
+          echo "EGM_VERSION ...... ${CONSTANT_VERSION}"
+
+          VERSION_MISMATCH=0
+          for CANDIDATE_VERSION in "${HEADER_VERSION}" "${CONSTANT_VERSION}"; do
+            if [ "${CANDIDATE_VERSION}" != "${TAG_VERSION}" ]; then
+              VERSION_MISMATCH=1
+            fi
+          done
+
+          if [ "${VERSION_MISMATCH}" -ne 0 ]; then
+            echo "::error::Version mismatch. The plugin header and EGM_VERSION must both read ${TAG_VERSION}."
+            exit 1
+          fi
+
+          echo "All version numbers agree on ${TAG_VERSION}."
+
+      - name: Prepare plugin directory
+        run: |
+          mkdir -p build
+          rsync -av --exclude-from=.distignore ./ build/easy-g-maps/
+
+      - name: Build release zips
+        # Build the versioned zip once, then copy it to the generic
+        # filename so both artifacts are guaranteed byte-identical
+        # (same SHA256, just different filenames).
+        run: |
+          cd build
+          zip -r easy-g-maps-${{ steps.get_version.outputs.version }}.zip easy-g-maps/
+          cp easy-g-maps-${{ steps.get_version.outputs.version }}.zip easy-g-maps.zip
+          cd ..
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          fail_on_unmatched_files: true
+          files: |
+            build/easy-g-maps-${{ steps.get_version.outputs.version }}.zip
+            build/easy-g-maps.zip
+          body: |
+            **Easy G Maps v${{ steps.get_version.outputs.version }}**
+
+            Add Google Maps to WordPress content with a shortcode or a block.
+
+            Download `easy-g-maps.zip` and install via WordPress admin (Plugins → Add New → Upload Plugin), or upload to your `wp-content/plugins/` directory.
+
+            Sites running a previous version will receive this update automatically via the in-plugin GitHub updater.
+
+            See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for full release notes.
+          draft: false
+          prerelease: false

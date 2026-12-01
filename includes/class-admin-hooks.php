@@ -1,41 +1,40 @@
 <?php
 /**
- * Admin-area hooks.
+ * Admin-area asset loading.
  *
- * @package EasyGMaps
+ * @package Easy_G_Maps
  */
 
 namespace Easy_G_Maps;
 
+// Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
 /**
- * Handles admin-area asset loading.
+ * Enqueues the settings page and block editor assets.
  */
 class Admin_Hooks {
 
 	/**
-	 * Enqueue admin assets on the plugin settings page only.
+	 * Enqueue the settings page assets, on the settings page only.
 	 *
-	 * @param string $current_page The current admin page hook suffix.
-	 *
-	 * @return void
+	 * @param mixed $hook_suffix The current admin page's hook suffix.
 	 */
-	public function enqueue_scripts( string $current_page ): void {
-		if ( 'settings_page_' . SETTINGS_PAGE_SLUG !== $current_page ) {
+	public function enqueue_scripts( mixed $hook_suffix ): void {
+		if ( 'settings_page_' . SETTINGS_PAGE_SLUG !== $hook_suffix ) {
 			return;
 		}
 
 		wp_enqueue_style(
 			HANDLE_ADMIN,
-			EGM_ASSETS_URL . 'admin/admin.css',
+			EGM_URL . 'assets/admin/admin.css',
 			array(),
 			EGM_VERSION
 		);
 
 		wp_enqueue_script(
 			HANDLE_ADMIN,
-			EGM_ASSETS_URL . 'admin/admin.js',
+			EGM_URL . 'assets/admin/admin.js',
 			array(),
 			EGM_VERSION,
 			true
@@ -45,11 +44,12 @@ class Admin_Hooks {
 			HANDLE_ADMIN,
 			'egmAdmin',
 			array(
-				'sampleAddress' => 'Trafalgar Square, London, UK',
+				'sampleAddress' => KEY_TEST_SAMPLE_ADDRESS,
 				'i18n'          => array(
 					'noKey'        => __( 'Enter an API key first, then click Test key.', 'easy-g-maps' ),
 					'testing'      => __( 'Loading Google Maps and checking APIs...', 'easy-g-maps' ),
 					'mapsOk'       => __( 'Maps JavaScript API: working', 'easy-g-maps' ),
+					'mapsErr'      => __( 'Maps JavaScript API: could not draw a test map', 'easy-g-maps' ),
 					'geoOk'        => __( 'Geocoding API: working', 'easy-g-maps' ),
 					'geoDenied'    => __( 'Geocoding API: request denied - check the Geocoding API is enabled and this domain is allowed by the key\'s referrer restrictions.', 'easy-g-maps' ),
 					'geoErr'       => __( 'Geocoding API: error', 'easy-g-maps' ),
@@ -67,17 +67,12 @@ class Admin_Hooks {
 	}
 
 	/**
-	 * Enqueue the block editor assets.
-	 *
-	 * Loads the block script plus the front-end map assets, so the block's
-	 * ServerSideRender preview becomes a live map in the editor.
-	 *
-	 * @return void
+	 * Enqueue the block script, plus the map assets so the editor preview draws a live map.
 	 */
 	public function enqueue_block_editor_assets(): void {
 		wp_enqueue_script(
 			HANDLE_BLOCK,
-			EGM_ASSETS_URL . 'admin/block.js',
+			EGM_URL . 'assets/admin/block.js',
 			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n' ),
 			EGM_VERSION,
 			true
@@ -87,11 +82,10 @@ class Admin_Hooks {
 			HANDLE_BLOCK,
 			'egmBlock',
 			array(
-				'hasKey' => '' !== get_settings_controller()->get_api_key(),
+				'hasKey' => Plugin::instance()->get_settings()->has_api_key(),
 			)
 		);
 
-		// Load the map assets so the editor preview renders a live map.
-		get_frontend()->enqueue_map_assets();
+		Plugin::instance()->get_frontend()->enqueue_map_assets();
 	}
 }

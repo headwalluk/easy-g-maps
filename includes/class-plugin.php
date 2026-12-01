@@ -2,129 +2,143 @@
 /**
  * Plugin orchestrator.
  *
- * @package EasyGMaps
+ * @package Easy_G_Maps
  */
 
 namespace Easy_G_Maps;
 
+// Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
 /**
- * Main plugin class.
- *
- * Central orchestrator. All WordPress hooks are registered in {@see run()}.
- * Component instances are lazy-loaded via getters and wired in per milestone.
+ * Main plugin class: wires every hook and owns the shared instances.
  */
 class Plugin {
 
 	/**
-	 * Settings controller.
+	 * Single instance of the class.
 	 *
-	 * @var Settings|null
+	 * @var ?Plugin
+	 */
+	private static ?Plugin $instance = null;
+
+	/**
+	 * Settings; created on first use by get_settings().
+	 *
+	 * @var ?Settings
 	 */
 	private ?Settings $settings = null;
 
 	/**
-	 * Admin hooks handler.
+	 * Admin asset loading; created on first use.
 	 *
-	 * @var Admin_Hooks|null
+	 * @var ?Admin_Hooks
 	 */
 	private ?Admin_Hooks $admin_hooks = null;
 
 	/**
-	 * Map renderer.
+	 * Map renderer; created on first use.
 	 *
-	 * @var Renderer|null
+	 * @var ?Renderer
 	 */
 	private ?Renderer $renderer = null;
 
 	/**
-	 * Front-end controller.
+	 * Front-end asset loading; created on first use.
 	 *
-	 * @var Frontend|null
+	 * @var ?Frontend
 	 */
 	private ?Frontend $frontend = null;
 
 	/**
-	 * Shortcode handler.
+	 * Shortcode handler; created on first use.
 	 *
-	 * @var Shortcode|null
+	 * @var ?Shortcode
 	 */
 	private ?Shortcode $shortcode = null;
 
 	/**
-	 * Block handler.
+	 * Block handler; created on first use.
 	 *
-	 * @var Block|null
+	 * @var ?Block
 	 */
 	private ?Block $block = null;
 
 	/**
-	 * GitHub updater.
+	 * Get the single instance of the class.
 	 *
-	 * @var Github_Updater|null
+	 * @return Plugin
 	 */
-	private ?Github_Updater $updater = null;
+	public static function instance(): Plugin {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+
+		return self::$instance;
+	}
 
 	/**
-	 * Register WordPress hooks.
-	 *
-	 * @return void
+	 * Register every WordPress hook the plugin uses.
 	 */
 	public function run(): void {
-		add_action( 'init', array( $this, 'load_textdomain' ) );
+		$settings    = $this->get_settings();
+		$admin_hooks = $this->get_admin_hooks();
+
+		// Settings: reload validated values after any write, and the settings page.
+		add_action( 'added_option', array( $settings, 'flush_cache' ) );
+		add_action( 'updated_option', array( $settings, 'flush_cache' ) );
+		add_action( 'deleted_option', array( $settings, 'flush_cache' ) );
+		add_action( 'admin_menu', array( $settings, 'add_settings_page' ) );
+		add_action( 'admin_init', array( $settings, 'register_settings' ) );
+
+		// Admin and block editor assets.
+		add_action( 'admin_enqueue_scripts', array( $admin_hooks, 'enqueue_scripts' ) );
+		add_action( 'enqueue_block_editor_assets', array( $admin_hooks, 'enqueue_block_editor_assets' ) );
+
+		// Shortcode and block; the block registers in every context, REST included, for ServerSideRender.
 		add_action( 'init', array( $this->get_shortcode(), 'register' ) );
-		// The block is registered in all contexts (incl. REST) for ServerSideRender.
 		add_action( 'init', array( $this->get_block(), 'register' ) );
+
+		// Front end: map assets are registered here and enqueued only when a map renders.
 		add_action( 'wp_enqueue_scripts', array( $this->get_frontend(), 'register_assets' ) );
 
-		// Serve plugin updates from GitHub Releases (also runs under WP-Cron,
-		// so it is registered outside the is_admin() guard).
-		$this->get_updater()->register();
+		// Must-use installs never fire the activation hook.
+		add_action( 'admin_init', array( $this, 'check_first_run' ), 1 );
+		add_action( 'init', array( $this, 'load_textdomain' ) );
+	}
 
-		if ( is_admin() ) {
-			// Settings must exist before admin_init so it can handle form saves.
-			$settings = $this->get_settings_controller();
+	/**
+	 * Load the plugin's bundled translations.
+	 */
+	public function load_textdomain(): void {
+		load_plugin_textdomain( 'easy-g-maps', false, dirname( EGM_BASENAME ) . '/languages' );
+	}
 
-			add_action( 'admin_menu', array( $this, 'register_admin_menu' ) );
-			add_action( 'admin_init', array( $settings, 'maybe_save_settings' ) );
-			add_action( 'admin_enqueue_scripts', array( $this->get_admin_hooks(), 'enqueue_scripts' ) );
-			add_action( 'enqueue_block_editor_assets', array( $this->get_admin_hooks(), 'enqueue_block_editor_assets' ) );
+	/**
+	 * Write the default settings on first run, and keep the stored version current.
+	 */
+	public function check_first_run(): void {
+		if ( false === get_option( OPTION_VERSION ) ) {
+			foreach ( get_default_settings() as $key => $value ) {
+				if ( false === get_option( $key ) ) {
+					add_option( $key, $value );
+				}
+			}
+
+			add_option( OPTION_VERSION, EGM_VERSION );
+		} elseif ( get_option( OPTION_VERSION ) !== EGM_VERSION ) {
+			update_option( OPTION_VERSION, EGM_VERSION );
+		} else {
+			// Stored version is already current.
 		}
 	}
 
 	/**
-	 * Load the plugin text domain for translations.
-	 *
-	 * @return void
-	 */
-	public function load_textdomain(): void {
-		load_plugin_textdomain( 'easy-g-maps', false, EGM_NAME . '/languages' );
-	}
-
-	/**
-	 * Register the single settings page under the Settings menu.
-	 *
-	 * @return void
-	 */
-	public function register_admin_menu(): void {
-		$settings = $this->get_settings_controller();
-
-		add_options_page(
-			__( 'Easy G Maps', 'easy-g-maps' ),
-			__( 'Easy G Maps', 'easy-g-maps' ),
-			$settings->get_settings_cap(),
-			SETTINGS_PAGE_SLUG,
-			array( $settings, 'render_settings_page' )
-		);
-	}
-
-	/**
-	 * Get the settings controller (lazy-loaded).
+	 * Get the settings instance, creating it on first use.
 	 *
 	 * @return Settings
 	 */
-	public function get_settings_controller(): Settings {
+	public function get_settings(): Settings {
 		if ( is_null( $this->settings ) ) {
 			$this->settings = new Settings();
 		}
@@ -133,7 +147,7 @@ class Plugin {
 	}
 
 	/**
-	 * Get the admin hooks handler (lazy-loaded).
+	 * Get the admin asset loader, creating it on first use.
 	 *
 	 * @return Admin_Hooks
 	 */
@@ -146,7 +160,7 @@ class Plugin {
 	}
 
 	/**
-	 * Get the map renderer (lazy-loaded).
+	 * Get the map renderer, creating it on first use.
 	 *
 	 * @return Renderer
 	 */
@@ -159,7 +173,7 @@ class Plugin {
 	}
 
 	/**
-	 * Get the front-end controller (lazy-loaded).
+	 * Get the front-end asset loader, creating it on first use.
 	 *
 	 * @return Frontend
 	 */
@@ -172,7 +186,7 @@ class Plugin {
 	}
 
 	/**
-	 * Get the shortcode handler (lazy-loaded).
+	 * Get the shortcode handler, creating it on first use.
 	 *
 	 * @return Shortcode
 	 */
@@ -185,7 +199,7 @@ class Plugin {
 	}
 
 	/**
-	 * Get the block handler (lazy-loaded).
+	 * Get the block handler, creating it on first use.
 	 *
 	 * @return Block
 	 */
@@ -195,18 +209,5 @@ class Plugin {
 		}
 
 		return $this->block;
-	}
-
-	/**
-	 * Get the GitHub updater (lazy-loaded).
-	 *
-	 * @return Github_Updater
-	 */
-	public function get_updater(): Github_Updater {
-		if ( is_null( $this->updater ) ) {
-			$this->updater = new Github_Updater();
-		}
-
-		return $this->updater;
 	}
 }

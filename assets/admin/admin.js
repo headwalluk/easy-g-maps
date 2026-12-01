@@ -19,12 +19,12 @@
 		timer: null,
 	};
 
-	function cfg() {
+	function getConfig() {
 		return window.egmAdmin || { sampleAddress: 'Trafalgar Square, London, UK', i18n: {} };
 	}
 
-	function t( key, fallback ) {
-		var strings = cfg().i18n || {};
+	function getString( key, fallback ) {
+		var strings = getConfig().i18n || {};
 		return strings[ key ] || fallback;
 	}
 
@@ -68,10 +68,10 @@
 		wrap.className = 'notice ' + noticeClass;
 
 		lines.forEach( function ( line ) {
-			var p = document.createElement( 'p' );
-			p.className = 'egm-test-line';
-			p.textContent = line;
-			wrap.appendChild( p );
+			var paragraph = document.createElement( 'p' );
+			paragraph.className = 'egm-test-line';
+			paragraph.textContent = line;
+			wrap.appendChild( paragraph );
 		} );
 
 		box.innerHTML = '';
@@ -87,54 +87,58 @@
 	function probeGeocoding( done ) {
 		try {
 			var geocoder = new google.maps.Geocoder();
-			geocoder.geocode( { address: cfg().sampleAddress }, function ( results, status ) {
+			geocoder.geocode( { address: getConfig().sampleAddress }, function ( results, status ) {
 				if ( 'OK' === status || 'ZERO_RESULTS' === status ) {
-					done( true, t( 'geoOk', 'Geocoding API: working' ) );
+					done( true, getString( 'geoOk', 'Geocoding API: working' ) );
 				} else if ( 'REQUEST_DENIED' === status ) {
-					done( false, t( 'geoDenied', 'Geocoding API: request denied.' ) );
+					done( false, getString( 'geoDenied', 'Geocoding API: request denied.' ) );
 				} else {
-					done( false, t( 'geoErr', 'Geocoding API: error' ) + ' (' + status + ')' );
+					done( false, getString( 'geoErr', 'Geocoding API: error' ) + ' (' + status + ')' );
 				}
 			} );
-		} catch ( err ) {
-			done( false, t( 'geoErr', 'Geocoding API: error' ) );
+		} catch ( error ) {
+			done( false, getString( 'geoErr', 'Geocoding API: error' ) );
 		}
 	}
 
 	function probePlaces( done ) {
 		try {
 			if ( ! google.maps.places ) {
-				done( false, t( 'placesErr', 'Places API: error' ) );
+				done( false, getString( 'placesErr', 'Places API: error' ) );
 				return;
 			}
 
 			var service = new google.maps.places.PlacesService( document.createElement( 'div' ) );
 			service.findPlaceFromQuery(
-				{ query: cfg().sampleAddress, fields: [ 'place_id' ] },
+				{ query: getConfig().sampleAddress, fields: [ 'place_id' ] },
 				function ( results, status ) {
 					var statuses = google.maps.places.PlacesServiceStatus;
 					if ( status === statuses.OK || status === statuses.ZERO_RESULTS ) {
-						done( true, t( 'placesOk', 'Places API: working' ) );
+						done( true, getString( 'placesOk', 'Places API: working' ) );
 					} else if ( status === statuses.REQUEST_DENIED ) {
-						done( false, t( 'placesDenied', 'Places API: request denied.' ) );
+						done( false, getString( 'placesDenied', 'Places API: request denied.' ) );
 					} else {
-						done( false, t( 'placesErr', 'Places API: error' ) + ' (' + status + ')' );
+						done( false, getString( 'placesErr', 'Places API: error' ) + ' (' + status + ')' );
 					}
 				}
 			);
-		} catch ( err ) {
-			done( false, t( 'placesErr', 'Places API: error' ) );
+		} catch ( error ) {
+			done( false, getString( 'placesErr', 'Places API: error' ) );
 		}
 	}
 
-	function runProbes( staleKey ) {
+	function runProbes( staleKey, mapError ) {
 		var lines = [];
 
 		if ( staleKey ) {
-			lines.push( t( 'staleKey', 'Note: Google Maps was already loaded with an earlier key. Reload the page to test a changed key.' ) );
+			lines.push( getString( 'staleKey', 'Note: Google Maps was already loaded with an earlier key. Reload the page to test a changed key.' ) );
 		}
 
-		lines.push( tick( true ) + t( 'mapsOk', 'Maps JavaScript API: working' ) );
+		if ( mapError ) {
+			lines.push( tick( false ) + getString( 'mapsErr', 'Maps JavaScript API: could not draw a test map' ) + ' (' + mapError + ')' );
+		} else {
+			lines.push( tick( true ) + getString( 'mapsOk', 'Maps JavaScript API: working' ) );
+		}
 
 		probeGeocoding( function ( geoOk, geoMsg ) {
 			lines.push( tick( geoOk ) + geoMsg );
@@ -148,7 +152,7 @@
 					return;
 				}
 
-				var allOk = geoOk && placesOk && ! staleKey;
+				var allOk = geoOk && placesOk && ! staleKey && ! mapError;
 				render( lines, allOk ? 'success' : 'info' );
 			} );
 		} );
@@ -163,16 +167,17 @@
 
 		// Force a real map render so referrer/auth problems surface via
 		// gm_authFailure, in addition to the per-API probes below.
+		var mapError = '';
 		try {
 			var probe = document.createElement( 'div' );
 			probe.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
 			document.body.appendChild( probe );
 			new google.maps.Map( probe, { center: { lat: 51.5074, lng: -0.1278 }, zoom: 8 } );
-		} catch ( err ) {
-			// Ignore - the probes below still run.
+		} catch ( error ) {
+			mapError = String( error && error.message ? error.message : error );
 		}
 
-		runProbes( false );
+		runProbes( false, mapError );
 	}
 
 	function loadApi( key ) {
@@ -186,8 +191,8 @@
 			settle();
 			render(
 				[
-					tick( false ) + t( 'authFail', 'Authentication failed - the key is invalid, or this domain is not allowed by the key\'s HTTP referrer restrictions.' ),
-					t( 'authHint', 'Check the key and its referrer restrictions in Google Cloud Console, then reload this page and test again.' ),
+					tick( false ) + getString( 'authFail', 'Authentication failed - the key is invalid, or this domain is not allowed by the key\'s HTTP referrer restrictions.' ),
+					getString( 'authHint', 'Check the key and its referrer restrictions in Google Cloud Console, then reload this page and test again.' ),
 				],
 				'error'
 			);
@@ -210,7 +215,7 @@
 				return;
 			}
 			settle();
-			render( [ tick( false ) + t( 'loadError', 'Could not load the Google Maps script. Check your network connection and the key.' ) ], 'error' );
+			render( [ tick( false ) + getString( 'loadError', 'Could not load the Google Maps script. Check your network connection and the key.' ) ], 'error' );
 		};
 
 		state.timer = window.setTimeout( function () {
@@ -218,7 +223,7 @@
 				return;
 			}
 			settle();
-			render( [ tick( false ) + t( 'timeout', 'Timed out waiting for Google Maps. Check the key, its referrer restrictions, and your network.' ) ], 'error' );
+			render( [ tick( false ) + getString( 'timeout', 'Timed out waiting for Google Maps. Check the key, its referrer restrictions, and your network.' ) ], 'error' );
 		}, 8000 );
 
 		document.head.appendChild( script );
@@ -233,18 +238,18 @@
 		var key = input ? input.value.trim() : '';
 
 		if ( ! key ) {
-			render( [ t( 'noKey', 'Enter an API key first, then click Test key.' ) ], 'error' );
+			render( [ getString( 'noKey', 'Enter an API key first, then click Test key.' ) ], 'error' );
 			return;
 		}
 
 		setBusy( true );
-		render( [ t( 'testing', 'Loading Google Maps and checking APIs...' ) ], 'info' );
+		render( [ getString( 'testing', 'Loading Google Maps and checking APIs...' ) ], 'info' );
 
 		// The Maps JS API can only be bootstrapped once per page load. If it is
 		// already present, probe the loaded instance and warn if the key changed.
 		if ( window.google && window.google.maps ) {
 			var stale = null !== state.loadedKey && state.loadedKey !== key;
-			runProbes( stale );
+			runProbes( stale, '' );
 			return;
 		}
 

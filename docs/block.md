@@ -25,7 +25,7 @@ Set **one** of the following to tell the block where to centre:
 - **Zoom** — slider from 1 (world) to 21 (building); default 14.
 - **Map type** — Road map, Satellite, Hybrid, or Terrain.
 - **Height** — e.g. `400px` or `60vh`. Default `400px`.
-- **Map name** — optional; used by PHP filters to [add more markers in code](hooks.md).
+- **Map name** — optional; used by PHP filters to [add more markers in code](developers/hooks-and-filters.md).
 
 ### Marker
 

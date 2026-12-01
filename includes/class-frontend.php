@@ -1,12 +1,13 @@
 <?php
 /**
- * Front-end hooks and map asset loading.
+ * Front-end map asset loading.
  *
- * @package EasyGMaps
+ * @package Easy_G_Maps
  */
 
 namespace Easy_G_Maps;
 
+// Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
 /**
@@ -19,63 +20,70 @@ class Frontend {
 	 *
 	 * @var bool
 	 */
-	private bool $assets_enqueued = false;
+	private bool $are_assets_enqueued = false;
 
 	/**
-	 * Register the public assets (enqueued on demand when a map renders).
-	 *
-	 * @return void
+	 * Register the public assets, enqueued on demand when a map renders.
 	 */
 	public function register_assets(): void {
 		wp_register_style(
 			HANDLE_PUBLIC,
-			EGM_ASSETS_URL . 'public/maps.css',
+			EGM_URL . 'assets/public/maps.css',
 			array(),
 			EGM_VERSION
 		);
 
 		wp_register_script(
 			HANDLE_PUBLIC,
-			EGM_ASSETS_URL . 'public/maps.js',
+			EGM_URL . 'assets/public/maps.js',
 			array(),
 			EGM_VERSION,
 			array( 'in_footer' => true )
 		);
+
+		wp_localize_script(
+			HANDLE_PUBLIC,
+			'egmMaps',
+			array(
+				'i18n' => array(
+					'configError' => __( 'This map could not be displayed.', 'easy-g-maps' ),
+				),
+			)
+		);
 	}
 
 	/**
-	 * Enqueue the map assets and the Google Maps loader.
-	 *
-	 * Safe to call repeatedly; only acts once per request. Called by the
-	 * renderer when a map is actually placed on the page, so non-map pages
-	 * never load Google Maps.
-	 *
-	 * @return void
+	 * Enqueue the map assets and, when a key is saved, the Google Maps loader; once per request.
 	 */
 	public function enqueue_map_assets(): void {
-		if ( $this->assets_enqueued ) {
-			return;
+		if ( ! $this->are_assets_enqueued ) {
+			$this->are_assets_enqueued = true;
+
+			// A block server-side render can run before wp_enqueue_scripts.
+			if ( ! wp_script_is( HANDLE_PUBLIC, 'registered' ) ) {
+				$this->register_assets();
+			}
+
+			wp_enqueue_style( HANDLE_PUBLIC );
+			wp_enqueue_script( HANDLE_PUBLIC );
+
+			$settings = Plugin::instance()->get_settings();
+
+			if ( $settings->has_api_key() ) {
+				$this->enqueue_google_loader( $settings->get_string( OPTION_API_KEY ) );
+			}
 		}
-		$this->assets_enqueued = true;
+	}
 
-		// Register on demand too, in case wp_enqueue_scripts has not run yet
-		// (e.g. a block server-side render in the editor).
-		if ( ! wp_script_is( HANDLE_PUBLIC, 'registered' ) ) {
-			$this->register_assets();
-		}
-
-		wp_enqueue_style( HANDLE_PUBLIC );
-		wp_enqueue_script( HANDLE_PUBLIC );
-
-		$api_key = get_settings_controller()->get_api_key();
-
-		if ( '' === $api_key ) {
-			return;
-		}
-
+	/**
+	 * Enqueue the Google Maps JavaScript API loader, which calls egmInitMaps() once loaded.
+	 *
+	 * @param string $api_key Google Maps API key.
+	 */
+	private function enqueue_google_loader( string $api_key ): void {
 		$google_src = add_query_arg(
 			array(
-				'key'       => $api_key,
+				'key'       => rawurlencode( $api_key ),
 				'libraries' => GOOGLE_MAPS_LIBRARIES,
 				'callback'  => GOOGLE_MAPS_CALLBACK,
 				'loading'   => 'async',
@@ -83,17 +91,15 @@ class Frontend {
 			GOOGLE_MAPS_API_URL
 		);
 
-		// phpcs:disable WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The Google Maps loader is versioned by Google, not by us.
 		wp_enqueue_script(
 			HANDLE_GOOGLE,
 			$google_src,
 			array( HANDLE_PUBLIC ),
-			null,
+			null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google versions its own loader.
 			array(
 				'in_footer' => true,
 				'strategy'  => 'async',
 			)
 		);
-		// phpcs:enable WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	}
 }

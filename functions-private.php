@@ -2,61 +2,37 @@
 /**
  * Plugin-scope functions.
  *
- * @package EasyGMaps
+ * @package Easy_G_Maps
  */
 
 namespace Easy_G_Maps;
 
+// Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
 /**
- * Get a handle to the core plugin object.
+ * Get the default value of every setting, keyed by option name.
  *
- * @return Plugin
+ * @return array<string,mixed>
  */
-function get_plugin(): Plugin {
-	global $egm_plugin;
-	return $egm_plugin;
+function get_default_settings(): array {
+	static $default_settings = null;
+
+	if ( null === $default_settings ) {
+		$default_settings = array(
+			OPTION_API_KEY                  => DEFAULT_API_KEY,
+			OPTION_DELETE_DATA_ON_UNINSTALL => DEFAULT_DELETE_DATA_ON_UNINSTALL,
+		);
+	}
+
+	return $default_settings;
 }
 
 /**
- * Get a handle to the plugin's settings controller.
+ * Log a failure; always written, whatever WP_DEBUG says.
  *
- * @return Settings
+ * @param string $message Message to log.
  */
-function get_settings_controller(): Settings {
-	global $egm_plugin;
-	return $egm_plugin->get_settings_controller();
-}
-
-/**
- * Get a handle to the map renderer.
- *
- * @return Renderer
- */
-function get_renderer(): Renderer {
-	global $egm_plugin;
-	return $egm_plugin->get_renderer();
-}
-
-/**
- * Get a handle to the front-end controller.
- *
- * @return Frontend
- */
-function get_frontend(): Frontend {
-	global $egm_plugin;
-	return $egm_plugin->get_frontend();
-}
-
-/**
- * Get the current timestamp in human-readable format.
- *
- * @param string $format DateTime format string.
- *
- * @return string Formatted timestamp (e.g. "2026-05-29 14:03:21 BST").
- */
-function egm_get_now_h( string $format = 'Y-m-d H:i:s T' ): string {
-	$now = new \DateTime( 'now', wp_timezone() );
-	return $now->format( $format );
+function log_error( string $message ): void {
+	error_log( __NAMESPACE__ . ' [error]: ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Failures log unconditionally.
 }

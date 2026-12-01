@@ -2,11 +2,12 @@
 /**
  * The easy-g-maps/map block (dynamic, no build step).
  *
- * @package EasyGMaps
+ * @package Easy_G_Maps
  */
 
 namespace Easy_G_Maps;
 
+// Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
 /**
@@ -23,8 +24,6 @@ class Block {
 	 *
 	 * Registered on `init` in both web and REST contexts so ServerSideRender
 	 * can resolve the block.
-	 *
-	 * @return void
 	 */
 	public function register(): void {
 		register_block_type(
@@ -66,15 +65,15 @@ class Block {
 			),
 			'zoom'        => array(
 				'type'    => 'number',
-				'default' => DEF_ZOOM,
+				'default' => DEFAULT_ZOOM,
 			),
 			'height'      => array(
 				'type'    => 'string',
-				'default' => DEF_HEIGHT,
+				'default' => DEFAULT_HEIGHT,
 			),
 			'mapType'     => array(
 				'type'    => 'string',
-				'default' => DEF_MAP_TYPE,
+				'default' => DEFAULT_MAP_TYPE,
 			),
 			'marker'      => array(
 				'type'    => 'boolean',
@@ -94,12 +93,12 @@ class Block {
 	/**
 	 * Render the block by mapping its attributes onto the shared renderer.
 	 *
-	 * @param array<string, mixed> $attributes Block attributes.
-	 *
+	 * @param mixed $attributes Block attributes.
 	 * @return string
 	 */
-	public function render( array $attributes ): string {
-		$show_marker = ! isset( $attributes['marker'] ) || (bool) $attributes['marker'];
+	public function render( mixed $attributes ): string {
+		$attributes         = is_array( $attributes ) ? $attributes : array();
+		$should_show_marker = ! isset( $attributes['marker'] ) || (bool) $attributes['marker'];
 
 		$atts = array(
 			'map_name'     => isset( $attributes['mapName'] ) ? $attributes['mapName'] : '',
@@ -107,14 +106,14 @@ class Block {
 			'lat'          => isset( $attributes['lat'] ) ? $attributes['lat'] : '',
 			'lng'          => isset( $attributes['lng'] ) ? $attributes['lng'] : '',
 			'place_id'     => isset( $attributes['placeId'] ) ? $attributes['placeId'] : '',
-			'zoom'         => isset( $attributes['zoom'] ) ? $attributes['zoom'] : DEF_ZOOM,
-			'height'       => isset( $attributes['height'] ) ? $attributes['height'] : DEF_HEIGHT,
-			'map_type'     => isset( $attributes['mapType'] ) ? $attributes['mapType'] : DEF_MAP_TYPE,
-			'marker'       => $show_marker ? 'yes' : 'no',
+			'zoom'         => isset( $attributes['zoom'] ) ? $attributes['zoom'] : DEFAULT_ZOOM,
+			'height'       => isset( $attributes['height'] ) ? $attributes['height'] : DEFAULT_HEIGHT,
+			'map_type'     => isset( $attributes['mapType'] ) ? $attributes['mapType'] : DEFAULT_MAP_TYPE,
+			'marker'       => $should_show_marker ? 'yes' : 'no',
 			'marker_title' => isset( $attributes['markerTitle'] ) ? $attributes['markerTitle'] : '',
 			'marker_text'  => isset( $attributes['markerText'] ) ? $attributes['markerText'] : '',
 		);
 
-		return get_renderer()->render( $atts );
+		return Plugin::instance()->get_renderer()->render( $atts );
 	}
 }

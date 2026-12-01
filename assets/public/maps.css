@@ -2,8 +2,10 @@
  * Easy G Maps - front-end map styles.
  */
 
+/* Default size until maps.js applies the map's own height and width. */
 .egm-map {
 	width: 100%;
+	height: 400px;
 	min-height: 200px;
 	background: #e9eef2;
 }

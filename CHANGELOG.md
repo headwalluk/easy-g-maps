@@ -2,12 +2,29 @@
 
 All notable changes to Easy G Maps will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
----
+## [Unreleased]
 
-## [1.0.0] - 2026-06-01
+**Breaking: the plugin now needs PHP 8.2 and WordPress 6.9.** Sites below either floor stop being offered updates.
+
+### Added
+
+- **Delete all plugin data when uninstalled**, a new setting, off by default. Deleting the plugin always clears its cached update check; with this ticked it also deletes the plugin's settings, including the API key.
+- An invalid stored setting is logged, and the default is used in its place.
+
+### Changed
+
+- **The map container no longer carries a `style` attribute.** Its height and width travel in the `data-egm-map` config, under a new `size` key, and `assets/public/maps.js` applies them, so a strict Content Security Policy no longer blocks map sizing. Until the script runs, maps are 400px tall. Theme overrides of `easy-g-maps/map.php` keep working.
+- The settings page saves through the WordPress Settings API.
+- The GitHub updater is the current shared version. It passes each release's PHP and WordPress requirements to WordPress, refuses an auto-update the site can't run, withdraws a pending offer when `easy_g_maps_updater_enabled` returns false, and no longer sends the site's URL to GitHub.
+- An `easy_g_maps_map_args` filter that returns something other than an array is logged, and the unfiltered config is used. A map whose config the browser can't read shows a short message in its place instead of an empty box.
+
+### Removed
+
+- `readme.txt`. The plugin isn't on wordpress.org; `README.md`, `CHANGELOG.md` and `docs/` cover it.
+
+## [1.0.0] — 2026-06-01
 
 ### Added
 - Single settings page (Settings → Easy G Maps) storing one Google Maps API key.
@@ -17,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Locate a map by address (geocoded in the browser), by `lat`/`lng`, or by Google Place ID.
 - `easy_g_maps_markers` filter (keyed by `map_name`) for adding markers in code — multi-marker support — and `easy_g_maps_map_args` filter for the full map config.
 - Lazy asset loading: the Google Maps script is only enqueued on pages that contain a map.
-- Theme-overridable container template (`templates/map.php`).
+- Theme-overridable container template (`easy-g-maps/map.php` in the theme).
 - Self-updates from GitHub Releases: the plugin checks its release feed and installs new versions through the normal WordPress plugin-update screen. Disable per-site with the `easy_g_maps_updater_enabled` filter.
 - A tag-triggered release workflow that builds and attaches the distribution zip each release.
 

@@ -1,71 +1,67 @@
 <?php
 /**
  * Plugin Name:       Easy G Maps
- * Plugin URI:        https://headwall-hosting.com/
- * Description:       Easily add Google Maps to your content with a shortcode or a Gutenberg block. One settings page, one API key.
+ * Plugin URI:        https://headwall-hosting.com/plugins/easy-g-maps/
+ * Description:       Easily add Google Maps to your content with a shortcode or a block. One settings page, one API key.
  * Version:           1.0.0
- * Requires at least: 6.3
- * Requires PHP:      8.0
+ * Requires at least: 6.9
+ * Requires PHP:      8.2
  * Author:            Paul Faulkner
- * Author URI:        https://headwall-hosting.com/
+ * Author URI:        https://headwall-hosting.com/a-web-guys-blog/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       easy-g-maps
  * Domain Path:       /languages
  *
- * @package EasyGMaps
+ * @package Easy_G_Maps
  */
 
+// Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
-const EGM_NAME    = 'easy-g-maps';
-const EGM_VERSION = '1.0.0';
-
+define( 'EGM_VERSION', '1.0.0' );
 define( 'EGM_FILE', __FILE__ );
-define( 'EGM_BASENAME', plugin_basename( __FILE__ ) );
-define( 'EGM_DIR', plugin_dir_path( __FILE__ ) );
+define( 'EGM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EGM_URL', plugin_dir_url( __FILE__ ) );
-define( 'EGM_ASSETS_URL', trailingslashit( EGM_URL . 'assets' ) );
-define( 'EGM_ADMIN_TEMPLATES_DIR', trailingslashit( EGM_DIR . 'admin-templates' ) );
-define( 'EGM_PUBLIC_TEMPLATES_DIR', trailingslashit( EGM_DIR . 'templates' ) );
+define( 'EGM_BASENAME', plugin_basename( __FILE__ ) );
 
-// Load constants and helper functions.
-require_once EGM_DIR . 'constants.php';
-require_once EGM_DIR . 'functions-private.php';
+require_once EGM_PATH . 'constants.php';
+require_once EGM_PATH . 'functions-private.php';
 
-// Load plugin classes.
-require_once EGM_DIR . 'includes/class-settings.php';
-require_once EGM_DIR . 'includes/class-admin-hooks.php';
-require_once EGM_DIR . 'includes/class-renderer.php';
-require_once EGM_DIR . 'includes/class-frontend.php';
-require_once EGM_DIR . 'includes/class-shortcode.php';
-require_once EGM_DIR . 'includes/class-block.php';
-require_once EGM_DIR . 'includes/class-github-updater.php';
-require_once EGM_DIR . 'includes/class-plugin.php';
+require_once EGM_PATH . 'includes/class-settings.php';
+require_once EGM_PATH . 'includes/class-admin-hooks.php';
+require_once EGM_PATH . 'includes/class-renderer.php';
+require_once EGM_PATH . 'includes/class-frontend.php';
+require_once EGM_PATH . 'includes/class-shortcode.php';
+require_once EGM_PATH . 'includes/class-block.php';
+require_once EGM_PATH . 'includes/class-plugin.php';
+
+// GitHub auto-updates (admin, cron and WP-CLI only — no need to load on front-end requests).
+if ( is_admin() || ( defined( 'DOING_CRON' ) && DOING_CRON ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+	require_once EGM_PATH . 'includes/class-github-updater.php';
+	new Easy_G_Maps\Github_Updater( EGM_FILE, Easy_G_Maps\UPDATER_GITHUB_REPO, EGM_VERSION, 'easy_g_maps_updater_enabled' );
+}
 
 /**
- * When the plugin is deactivated, tidy up after ourselves.
+ * Write the default settings on activation.
  *
- * Placeholder for now (the plugin schedules no cron and creates no tables).
- * When client-side coordinate caching is added it will clear its transients
- * here. See dev-notes/00-project-tracker.md (Technical Debt).
- *
- * @return void
+ * Must-use installs never fire this; Plugin::check_first_run() covers them.
  */
-function egm_deactivate(): void {
-	// Nothing to clean up yet.
+function egm_activate(): void {
+	foreach ( Easy_G_Maps\get_default_settings() as $key => $value ) {
+		if ( false === get_option( $key ) ) {
+			add_option( $key, $value );
+		}
+	}
+
+	add_option( Easy_G_Maps\OPTION_VERSION, EGM_VERSION );
 }
-register_deactivation_hook( __FILE__, 'egm_deactivate' );
+register_activation_hook( __FILE__, 'egm_activate' );
 
 /**
- * Launch the plugin core.
- *
- * @return void
+ * Start the plugin.
  */
-function egm_plugin_run(): void {
-	global $egm_plugin;
-
-	$egm_plugin = new Easy_G_Maps\Plugin();
-	$egm_plugin->run();
+function egm_run(): void {
+	Easy_G_Maps\Plugin::instance()->run();
 }
-egm_plugin_run();
+egm_run();

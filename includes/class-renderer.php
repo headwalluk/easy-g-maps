@@ -2,11 +2,12 @@
 /**
  * Map renderer - shared by the shortcode and the block.
  *
- * @package EasyGMaps
+ * @package Easy_G_Maps
  */
 
 namespace Easy_G_Maps;
 
+// Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
 /**
@@ -18,11 +19,11 @@ defined( 'ABSPATH' ) || die();
 class Renderer {
 
 	/**
-	 * Auto-increment index for maps rendered without an explicit name.
+	 * Number of maps auto-named so far this request.
 	 *
 	 * @var int
 	 */
-	private static int $auto_index = 0;
+	private int $auto_name_count = 0;
 
 	/**
 	 * Render a map from a set of attributes.
@@ -47,14 +48,18 @@ class Renderer {
 		 */
 		$markers = apply_filters( 'easy_g_maps_markers', $markers, $atts['map_name'], $atts );
 
-		$config = array(
+		$unfiltered_config = array(
 			'mapName' => $atts['map_name'],
 			'options' => array(
 				'zoom'      => intval( $atts['zoom'] ),
 				'mapTypeId' => $atts['map_type'],
 				'center'    => $this->build_center( $atts ),
 			),
-			'markers' => array_values( (array) $markers ),
+			'markers' => is_array( $markers ) ? array_values( $markers ) : array(),
+			'size'    => array(
+				'height' => $atts['height'],
+				'width'  => $atts['width'],
+			),
 		);
 
 		/**
@@ -63,10 +68,14 @@ class Renderer {
 		 * @param array<string, mixed> $config The map config (JSON-encoded into the container).
 		 * @param array<string, mixed> $atts   Normalised attributes.
 		 */
-		$config = apply_filters( 'easy_g_maps_map_args', $config, $atts );
+		$config = apply_filters( 'easy_g_maps_map_args', $unfiltered_config, $atts );
 
-		// Make sure the front-end assets are loaded for this page.
-		get_plugin()->get_frontend()->enqueue_map_assets();
+		if ( ! is_array( $config ) ) {
+			log_error( sprintf( 'easy_g_maps_map_args returned %s for map %s; using the unfiltered config.', gettype( $config ), $atts['map_name'] ) );
+			$config = $unfiltered_config;
+		}
+
+		Plugin::instance()->get_frontend()->enqueue_map_assets();
 
 		return $this->load_template( $config, $atts );
 	}
@@ -85,10 +94,10 @@ class Renderer {
 			'lat'          => '',
 			'lng'          => '',
 			'place_id'     => '',
-			'zoom'         => strval( DEF_ZOOM ),
-			'height'       => DEF_HEIGHT,
-			'width'        => DEF_WIDTH,
-			'map_type'     => DEF_MAP_TYPE,
+			'zoom'         => strval( DEFAULT_ZOOM ),
+			'height'       => DEFAULT_HEIGHT,
+			'width'        => DEFAULT_WIDTH,
+			'map_type'     => DEFAULT_MAP_TYPE,
 			'marker'       => 'yes',
 			'marker_title' => '',
 			'marker_text'  => '',
@@ -99,13 +108,13 @@ class Renderer {
 
 		// Auto-name unnamed maps so marker filters can target them.
 		if ( '' === trim( strval( $atts['map_name'] ) ) ) {
-			++self::$auto_index;
-			$atts['map_name'] = 'egm-map-' . self::$auto_index;
+			++$this->auto_name_count;
+			$atts['map_name'] = AUTO_MAP_NAME_PREFIX . $this->auto_name_count;
 		}
 
 		// Constrain the map type to the allowed set.
 		if ( ! in_array( $atts['map_type'], MAP_TYPES, true ) ) {
-			$atts['map_type'] = DEF_MAP_TYPE;
+			$atts['map_type'] = DEFAULT_MAP_TYPE;
 		}
 
 		// Bare numbers become pixel values.
@@ -155,8 +164,8 @@ class Renderer {
 	/**
 	 * Build the (single) marker array from the attributes.
 	 *
-	 * Produces a one-element array (or empty); the HOOK_MARKERS filter can add
-	 * more markers for the named map.
+	 * Produces a one-element array (or empty); the easy_g_maps_markers filter
+	 * can add more markers for the named map.
 	 *
 	 * @param array<string, mixed> $atts Normalised attributes.
 	 *
@@ -168,9 +177,9 @@ class Renderer {
 		$has_coords   = '' !== trim( strval( $atts['lat'] ) ) && '' !== trim( strval( $atts['lng'] ) );
 		$has_address  = '' !== trim( strval( $atts['address'] ) );
 		$has_place_id = '' !== trim( strval( $atts['place_id'] ) );
-		$show_marker  = filter_var( $atts['marker'], FILTER_VALIDATE_BOOLEAN );
+		$should_show  = (bool) filter_var( $atts['marker'], FILTER_VALIDATE_BOOLEAN );
 
-		if ( $show_marker && ( $has_coords || $has_address || $has_place_id ) ) {
+		if ( $should_show && ( $has_coords || $has_address || $has_place_id ) ) {
 			$marker = array();
 
 			if ( $has_coords ) {
@@ -210,18 +219,23 @@ class Renderer {
 	private function load_template( array $config, array $atts ): string {
 		$template_name  = 'map.php';
 		$theme_template = locate_template( 'easy-g-maps/' . $template_name );
-		$template       = '' !== $theme_template ? $theme_template : EGM_PUBLIC_TEMPLATES_DIR . $template_name;
+		$template       = '' !== $theme_template ? $theme_template : EGM_PATH . 'views/' . $template_name;
+		$html           = '';
 
+		// Read by the template as $args.
 		$args = array(
 			'config' => $config,
 			'atts'   => $atts,
 		);
 
-		ob_start();
 		if ( is_readable( $template ) ) {
+			ob_start();
 			include $template;
+			$html = (string) ob_get_clean();
+		} else {
+			log_error( sprintf( 'Map template %s is not readable; map %s was not rendered.', $template, $atts['map_name'] ) );
 		}
 
-		return strval( ob_get_clean() );
+		return $html;
 	}
 }

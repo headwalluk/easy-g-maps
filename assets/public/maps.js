@@ -5,15 +5,34 @@
  * resolves marker positions (lat/lng, Google Place ID, or address), and builds
  * the map. Google Maps calls window.egmInitMaps once its API has loaded; a
  * MutationObserver also picks up maps added after load (AJAX, block editor).
+ * Each container is sized from config.size, as soon as this script runs.
  */
 (function () {
 	'use strict';
 
-	function parseConfig( el ) {
+	function getString( key, fallback ) {
+		var strings = ( window.egmMaps && window.egmMaps.i18n ) || {};
+		return strings[ key ] || fallback;
+	}
+
+	function parseConfig( container ) {
+		var config = null;
 		try {
-			return JSON.parse( el.getAttribute( 'data-egm-map' ) || '{}' );
-		} catch ( err ) {
-			return {};
+			config = JSON.parse( container.getAttribute( 'data-egm-map' ) || '{}' );
+		} catch ( error ) {
+			console.error( 'Easy G Maps: unreadable data-egm-map config.', error );
+			container.textContent = getString( 'configError', 'This map could not be displayed.' );
+		}
+		return config;
+	}
+
+	function applySize( container, config ) {
+		var size = ( config && config.size ) || {};
+		if ( size.height ) {
+			container.style.height = size.height;
+		}
+		if ( size.width ) {
+			container.style.width = size.width;
 		}
 	}
 
@@ -65,13 +84,18 @@
 		return html;
 	}
 
-	function buildMap( el ) {
-		if ( el.dataset.egmInit ) {
+	function buildMap( container ) {
+		if ( container.dataset.egmInit ) {
 			return;
 		}
-		el.dataset.egmInit = '1';
+		container.dataset.egmInit = '1';
 
-		var config = parseConfig( el );
+		var config = parseConfig( container );
+		if ( ! config ) {
+			return;
+		}
+		applySize( container, config );
+
 		var options = config.options || {};
 		var markers = Array.isArray( config.markers ) ? config.markers : [];
 
@@ -97,7 +121,7 @@
 				center = { lat: 0, lng: 0 };
 			}
 
-			var map = new google.maps.Map( el, {
+			var map = new google.maps.Map( container, {
 				center: center,
 				zoom: options.zoom || 14,
 				mapTypeId: options.mapTypeId || 'roadmap',
@@ -132,9 +156,19 @@
 		if ( ! ( window.google && window.google.maps ) ) {
 			return;
 		}
-		var maps = document.querySelectorAll( '.egm-map' );
-		for ( var i = 0; i < maps.length; i++ ) {
-			buildMap( maps[ i ] );
+		var containers = document.querySelectorAll( '.egm-map' );
+		for ( var index = 0; index < containers.length; index++ ) {
+			buildMap( containers[ index ] );
+		}
+	}
+
+	function sizeAll() {
+		var containers = document.querySelectorAll( '.egm-map:not([data-egm-init])' );
+		for ( var index = 0; index < containers.length; index++ ) {
+			var config = parseConfig( containers[ index ] );
+			if ( config ) {
+				applySize( containers[ index ], config );
+			}
 		}
 	}
 
@@ -153,6 +187,8 @@
 		initAll();
 		observe();
 	};
+
+	sizeAll();
 
 	// If the API is already present (e.g. re-enqueued in the editor), init now.
 	if ( window.google && window.google.maps ) {

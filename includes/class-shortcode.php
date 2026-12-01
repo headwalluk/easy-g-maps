@@ -2,11 +2,12 @@
 /**
  * The [egm_map] shortcode.
  *
- * @package EasyGMaps
+ * @package Easy_G_Maps
  */
 
 namespace Easy_G_Maps;
 
+// Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
 /**
@@ -19,8 +20,6 @@ class Shortcode {
 
 	/**
 	 * Register the shortcode.
-	 *
-	 * @return void
 	 */
 	public function register(): void {
 		add_shortcode( SHORTCODE_TAG, array( $this, 'render' ) );
@@ -29,13 +28,12 @@ class Shortcode {
 	/**
 	 * Render the shortcode.
 	 *
-	 * @param array<string, mixed>|string $atts Shortcode attributes ('' when none given).
-	 *
+	 * @param mixed $atts Shortcode attributes; '' when none are given.
 	 * @return string
 	 */
-	public function render( $atts ): string {
+	public function render( mixed $atts ): string {
 		$atts = is_array( $atts ) ? $atts : array();
 
-		return get_renderer()->render( $atts );
+		return Plugin::instance()->get_renderer()->render( $atts );
 	}
 }

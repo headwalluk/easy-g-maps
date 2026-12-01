@@ -10,7 +10,8 @@
 
 .egm-settings .egm-spinner {
 	float: none;
-	margin: 0 0 0 8px;
+	margin: 0;
+	margin-inline-start: 8px;
 	vertical-align: middle;
 }
 
@@ -30,7 +31,7 @@
 
 .egm-settings .egm-help {
 	max-width: 40rem;
-	margin-left: 1.2rem;
+	margin-inline-start: 1.2rem;
 	list-style: decimal;
 }
 

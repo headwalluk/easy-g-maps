@@ -39,8 +39,8 @@ Provide **one** of these. If you give more than one, all are attached to the mar
 | `marker` | `yes` | Whether to drop a pin at the location. Accepts truthy/falsy values (`yes`/`no`, `true`/`false`, `1`/`0`). Set `no` for an unmarked map centred on the location. |
 | `marker_title` | *(empty)* | Tooltip shown on marker hover, and the heading of the info window. |
 | `marker_text` | *(empty)* | Body text shown in the info window when the marker is clicked. |
-| `marker_color` | *(empty)* | **Reserved.** Collected and exposed to the `easy_g_maps_markers` filter, but **not yet drawn** — the default Google pin is always used. See [hooks](hooks.md) and the project tracker's Technical Debt. |
-| `map_name` | auto (`egm-map-N`) | A name used to target this map from the `easy_g_maps_markers` filter. Auto-generated if you don't set one. Set it explicitly when you want to [add markers in code](hooks.md). |
+| `marker_color` | *(empty)* | **Reserved.** Collected and exposed to the `easy_g_maps_markers` filter, but **not yet drawn** — the default Google pin is always used. See [hooks and filters](developers/hooks-and-filters.md). |
+| `map_name` | auto (`egm-map-N`) | A name used to target this map from the `easy_g_maps_markers` filter. Auto-generated if you don't set one. Set it explicitly when you want to [add markers in code](developers/hooks-and-filters.md). |
 
 ## Multiple maps on one page
 
@@ -48,7 +48,7 @@ You can place as many `[egm_map]` shortcodes on a page as you like. Each becomes
 
 ## Adding more than one marker
 
-The shortcode places a **single** marker. To show several markers on one map, give the map a `map_name` and add markers in PHP with the `easy_g_maps_markers` filter — see **[Hooks & filters](hooks.md)**.
+The shortcode places a **single** marker. To show several markers on one map, give the map a `map_name` and add markers in PHP with the `easy_g_maps_markers` filter — see **[Hooks & filters](developers/hooks-and-filters.md)**.
 
 ## Block equivalent
 
