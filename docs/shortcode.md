@@ -48,7 +48,7 @@ You can place as many `[egm_map]` shortcodes on a page as you like. Each becomes
 
 ## Adding more than one marker
 
-The shortcode places a **single** marker. To show several markers on one map, give the map a `map_name` and add markers in PHP with the `easy_g_maps_markers` filter — see **[Hooks & filters](developers/hooks-and-filters.md)**.
+The shortcode places a **single** marker. To show several markers on one map, give the map a `map_name` and add markers in PHP with the `easy_g_maps_markers` filter — see **[Hooks and filters](developers/hooks-and-filters.md)**.
 
 ## Block equivalent
 

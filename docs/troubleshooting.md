@@ -36,6 +36,14 @@ The **Maps JavaScript API** itself isn't enabled on the project, or **billing is
 - Confirm billing is still active on the Google Cloud project.
 - If you geocode addresses or resolve Place IDs on high-traffic pages, you may be hitting quota. Each `address` or `place_id` map costs a lookup **per load**; maps placed with explicit `lat`/`lng` don't. Switch busy maps to coordinates, or raise your quota in the Cloud Console.
 
+## The map box says "This map could not be displayed."
+
+The map's settings reached the browser damaged, so the script couldn't read them. This usually means something (a theme override of `easy-g-maps/map.php`, an optimisation plugin, or custom code) has altered the `data-egm-map` attribute. Check the browser console for an `Easy G Maps` error.
+
+## The block preview doesn't draw the map
+
+This is a known issue in current versions of the block editor; the published page is unaffected. See the [block guide](block.md#live-preview).
+
 ## The block preview says "Add your Google Maps API key…"
 
 The editor only knows about your key at page load. Save the key in **Settings → Easy G Maps**, then **reload the editor**. If a location is set and the key is valid, the preview renders live.
@@ -54,7 +62,7 @@ Each map needs to be a separate `.egm-map` container — that happens automatica
 ## Markers added via the filter don't show
 
 - Confirm the `map_name` in your filter matches the map's name exactly (set `map_name` on the shortcode/block, or it's auto-named `egm-map-N`).
-- Each added marker needs a resolvable location: `lat`+`lng`, `address`, or `placeId`. See [Hooks & filters](developers/hooks-and-filters.md).
+- Each added marker needs a resolvable location: `lat`+`lng`, `address`, or `placeId`. See [Hooks and filters](developers/hooks-and-filters.md).
 
 ## Still stuck?
 

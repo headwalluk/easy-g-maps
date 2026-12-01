@@ -1,0 +1,276 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Easy G Maps 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-g-maps\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01T15:55:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: pl_PL\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: easy-g-maps\n"
+
+#. Plugin Name of the plugin
+#: easy-g-maps.php
+msgid "Easy G Maps"
+msgstr "Easy G Maps"
+
+#. Plugin URI of the plugin
+#: easy-g-maps.php
+msgid "https://headwall-hosting.com/plugins/easy-g-maps/"
+msgstr "https://headwall-hosting.com/plugins/easy-g-maps/"
+
+#. Description of the plugin
+#: easy-g-maps.php
+msgid "Easily add Google Maps to your content with a shortcode or a block. One settings page, one API key."
+msgstr "Z łatwością dodaj Mapy Google do swoich treści za pomocą skrótu lub bloku. Jedna strona ustawień, jeden klucz API."
+
+#. Author of the plugin
+#: easy-g-maps.php
+msgid "Paul Faulkner"
+msgstr "Paul Faulkner"
+
+#. Author URI of the plugin
+#: easy-g-maps.php
+msgid "https://headwall-hosting.com/a-web-guys-blog/"
+msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#: includes/class-admin-hooks.php:49
+msgid "Enter an API key first, then click Test key."
+msgstr "Najpierw wprowadź klucz API, a następnie kliknij przycisk „Przetestuj klucz”."
+
+#: includes/class-admin-hooks.php:50
+msgid "Loading Google Maps and checking APIs..."
+msgstr "Ładowanie Mapy Google i sprawdzanie interfejsów API..."
+
+#: includes/class-admin-hooks.php:51
+msgid "Maps JavaScript API: working"
+msgstr "Interfejs API JavaScript dla Maps: działa"
+
+#: includes/class-admin-hooks.php:52
+msgid "Maps JavaScript API: could not draw a test map"
+msgstr "Interfejs API JavaScript dla map: nie udało się wygenerować mapy testowej"
+
+#: includes/class-admin-hooks.php:53
+msgid "Geocoding API: working"
+msgstr "Interfejs API geokodowania: działa"
+
+#: includes/class-admin-hooks.php:54
+msgid "Geocoding API: request denied - check the Geocoding API is enabled and this domain is allowed by the key's referrer restrictions."
+msgstr "API geokodowania: żądanie odrzucone — sprawdź, czy API geokodowania jest włączone i czy ta domena jest dozwolona w ramach ograniczeń dotyczących stron odsyłających dla danego klucza."
+
+#: includes/class-admin-hooks.php:55
+msgid "Geocoding API: error"
+msgstr "API geokodowania: błąd"
+
+#: includes/class-admin-hooks.php:56
+msgid "Places API: working"
+msgstr "Interfejs API „Miejsca”: działa"
+
+#: includes/class-admin-hooks.php:57
+msgid "Places API: request denied - check the Places API is enabled and this domain is allowed by the key's referrer restrictions."
+msgstr "API Places: żądanie odrzucone — sprawdź, czy API Places jest włączone i czy ta domena jest dozwolona w ramach ograniczeń dotyczących stron odsyłających dla danego klucza."
+
+#: includes/class-admin-hooks.php:58
+msgid "Places API: error"
+msgstr "Interfejs API Places: błąd"
+
+#: includes/class-admin-hooks.php:59
+msgid "Authentication failed - the key is invalid, or this domain is not allowed by the key's HTTP referrer restrictions."
+msgstr "Uwierzytelnianie nie powiodło się — klucz jest nieprawidłowy lub ta domena nie jest dozwolona zgodnie z ograniczeniami dotyczącymi odsyłaczy HTTP dla tego klucza."
+
+#: includes/class-admin-hooks.php:60
+msgid "Check the key and its referrer restrictions in Google Cloud Console, then reload this page and test again."
+msgstr "Sprawdź klucz i ograniczenia dotyczące odsyłaczy w Google Cloud Console, a następnie odśwież tę stronę i spróbuj ponownie."
+
+#: includes/class-admin-hooks.php:61
+msgid "Could not load the Google Maps script. Check your network connection and the key."
+msgstr "Nie udało się załadować skryptu Google Maps. Sprawdź połączenie sieciowe i klucz."
+
+#: includes/class-admin-hooks.php:62
+msgid "Note: Google Maps was already loaded on this page with an earlier key. Reload the page to test a changed key."
+msgstr "Uwaga: Aplikacja Google Maps została już załadowana na tę stronę przy użyciu poprzedniego klucza. Odśwież stronę, aby przetestować zmieniony klucz."
+
+#: includes/class-admin-hooks.php:63
+msgid "Timed out waiting for Google Maps. Check the key, its referrer restrictions, and your network."
+msgstr "Wystąpił limit czasu podczas oczekiwania na Google Maps. Sprawdź klucz, ograniczenia dotyczące odsyłaczy oraz swoją sieć."
+
+#: includes/class-frontend.php:49
+msgid "This map could not be displayed."
+msgstr "Nie udało się wyświetlić tej mapy."
+
+#. translators: %s is the plugin name, Easy G Maps
+#: includes/class-settings.php:223
+#, php-format
+msgid "%s Settings"
+msgstr "Ustawienia %s"
+
+#: views/settings-page.php:21
+msgid "Add your Google Maps API key below, then drop a map into any content with the [egm_map] shortcode or the Easy G Map block."
+msgstr "Wpisz poniżej swój klucz API Google Maps, a następnie umieść mapę w dowolnej treści za pomocą skrótu [egm_map] lub bloku Easy G Map."
+
+#: views/settings-page.php:33
+msgid "Google Maps API key"
+msgstr "Klucz API Google Maps"
+
+#: views/settings-page.php:35
+msgid "Restrict this key by HTTP referrer in Google Cloud Console. The key is sent to the browser whenever a map loads, so it is not a secret: the referrer restriction is what protects it."
+msgstr "Ogranicz dostęp do tego klucza na podstawie odsyłacza HTTP w Google Cloud Console. Klucz jest wysyłany do przeglądarki przy każdym załadowaniu mapy, więc nie jest to informacja poufna: to właśnie ograniczenie oparte na odsyłaczu zapewnia jego ochronę."
+
+#: views/settings-page.php:41
+msgctxt "settings field label; removing the plugin"
+msgid "Uninstall"
+msgstr "Odinstaluj"
+
+#: views/settings-page.php:43
+msgid "Delete all plugin data when uninstalled"
+msgstr "Usuń wszystkie dane wtyczki po jej odinstalowaniu"
+
+#: views/settings-page.php:44
+msgid "When ticked, deleting the plugin from the Plugins screen also deletes its settings, including the API key. Deactivating never deletes anything."
+msgstr "Jeśli to pole jest zaznaczone, usunięcie wtyczki z ekranu „Wtyczki” spowoduje również usunięcie jej ustawień, w tym klucza API. Dezaktywacja nigdy nie powoduje usunięcia żadnych danych."
+
+#: views/settings-page.php:49
+msgid "Save changes"
+msgstr "Zapisz zmiany"
+
+#: views/settings-page.php:53
+msgid "Test your key"
+msgstr "Sprawdź swój klucz"
+
+#: views/settings-page.php:57
+msgid "This loads Google Maps in your browser using the key above and checks the Maps JavaScript, Geocoding, and Places APIs. Because the key is referrer-restricted, it can only be tested from the browser, not from the server."
+msgstr "Spowoduje to załadowanie Google Maps w przeglądarce przy użyciu powyższego klucza oraz sprawdzenie interfejsów API Maps JavaScript, Geocoding i Places. Ponieważ klucz ten jest ograniczony do konkretnego źródła odesłania, można go przetestować wyłącznie w przeglądarce, a nie z poziomu serwera."
+
+#: views/settings-page.php:62
+msgctxt "button label; checks the API key"
+msgid "Test key"
+msgstr "Klucz testowy"
+
+#: views/settings-page.php:68
+msgid "Setting up your key"
+msgstr "Konfiguracja klucza"
+
+#: views/settings-page.php:73
+msgid "In Google Cloud Console, create (or open) a project and generate an API key."
+msgstr "W Google Cloud Console utwórz (lub otwórz) projekt i wygeneruj klucz API."
+
+#: views/settings-page.php:77
+msgid "Enable these APIs for the project: Maps JavaScript API, Places API, and Geocoding API."
+msgstr "Włącz w tym projekcie następujące interfejsy API: Maps JavaScript API, Places API oraz Geocoding API."
+
+#: views/settings-page.php:81
+msgid "Under the key's Application restrictions, choose \"HTTP referrers\" and add your site domain (for example: *.example.com/*)."
+msgstr "W sekcji „Ograniczenia aplikacji” klucza wybierz opcję „Odsyłacze HTTP” i dodaj domenę swojej witryny (na przykład: *.example.com/*)."
+
+#: views/settings-page.php:85
+msgid "Paste the key above, save, then use the Test key button to confirm each API responds."
+msgstr "Wklej powyższy klucz, zapisz, a następnie użyj przycisku „Testuj klucz”, aby sprawdzić, czy każde API odpowiada."
+
+#: views/settings-page.php:92
+msgid "Open Google Cloud Console credentials"
+msgstr "Dane logowania do Google Cloud Console"
+
+#: assets/admin/block.js:28
+msgid "Easy G Map"
+msgstr "Prosta mapa G"
+
+#: assets/admin/block.js:29
+msgid "Embed a Google Map by address, coordinates, or Place ID."
+msgstr "Osadź mapę Google na podstawie adresu, współrzędnych lub identyfikatora miejsca."
+
+#: assets/admin/block.js:61
+msgid "Location"
+msgstr "Lokalizacja"
+
+#: assets/admin/block.js:63
+msgid "Address"
+msgstr "Adres"
+
+#: assets/admin/block.js:66
+msgid "A street address or place name (geocoded in the browser)."
+msgstr "Adres lub nazwa miejscowości (zgeokodowana w przeglądarce)."
+
+#: assets/admin/block.js:68
+msgid "Latitude"
+msgstr "Szerokość geograficzna"
+
+#: assets/admin/block.js:69
+msgid "Longitude"
+msgstr "Długość geograficzna"
+
+#: assets/admin/block.js:70
+msgid "Google Place ID"
+msgstr "Identyfikator miejsca Google"
+
+#: assets/admin/block.js:74
+msgid "Map"
+msgstr "Mapa"
+
+#: assets/admin/block.js:75
+msgid "Zoom"
+msgstr "Powiększ"
+
+#: assets/admin/block.js:77
+msgid "Map type"
+msgstr "Typ mapy"
+
+#: assets/admin/block.js:80
+msgid "Road map"
+msgstr "Plan działania"
+
+#: assets/admin/block.js:81
+msgid "Satellite"
+msgstr "Satelita"
+
+#: assets/admin/block.js:82
+msgid "Hybrid"
+msgstr "Hybrydowy"
+
+#: assets/admin/block.js:83
+msgid "Terrain"
+msgstr "Działka"
+
+#: assets/admin/block.js:88
+msgid "Height"
+msgstr "Wysokość"
+
+#: assets/admin/block.js:91
+msgid "e.g. 400px or 60vh."
+msgstr "np. 400px lub 60vh."
+
+#: assets/admin/block.js:94
+msgid "Map name"
+msgstr "Nazwa mapy"
+
+#: assets/admin/block.js:97
+msgid "Used by PHP filters to add more markers in code."
+msgstr "Wykorzystywane przez filtry PHP do dodawania kolejnych znaczników w kodzie."
+
+#: assets/admin/block.js:102
+msgid "Marker"
+msgstr "Zaznacz"
+
+#: assets/admin/block.js:103
+msgid "Show marker"
+msgstr "Pokaż znacznik"
+
+#: assets/admin/block.js:104
+msgid "Marker title"
+msgstr "Tytuł znacznika"
+
+#: assets/admin/block.js:105
+msgid "Marker text"
+msgstr "Zaznacz tekst"
+
+#: assets/admin/block.js:116
+msgid "Add your Google Maps API key in Settings → Easy G Maps to see a preview."
+msgstr "Aby wyświetlić podgląd, dodaj swój klucz API Google Maps w sekcji Ustawienia → Easy G Maps."
+
+#: assets/admin/block.js:122
+msgid "Enter an address, coordinates, or a Place ID to display a map."
+msgstr "Wpisz adres, współrzędne lub identyfikator miejsca, aby wyświetlić mapę."

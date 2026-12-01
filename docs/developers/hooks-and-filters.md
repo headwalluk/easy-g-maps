@@ -1,6 +1,6 @@
-# Hooks & filters
+# Hooks and filters
 
-Easy G Maps exposes two PHP filters and a theme-overridable template. The shortcode and the block both funnel through one renderer, so anything you change here applies to both.
+Easy G Maps exposes three PHP filters and a theme-overridable template. The shortcode and the block both funnel through one renderer, so anything you change here applies to both.
 
 ## `easy_g_maps_markers`
 

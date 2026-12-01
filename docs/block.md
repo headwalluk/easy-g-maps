@@ -39,6 +39,8 @@ Set **one** of the following to tell the block where to centre:
 - **No location set** — the block prompts you to enter an address, coordinates, or a Place ID.
 - **Key + location present** — the block renders a live preview using the real map renderer.
 
+> **Known issue:** in current versions of the block editor the preview may not draw the map. The settings still save, and the map shows correctly on the published page. A fix is planned for a later release.
+
 ## Differences from the shortcode
 
 The block intentionally exposes a slightly smaller option set than the [shortcode](shortcode.md):

@@ -1,0 +1,276 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Easy G Maps 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-g-maps\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01T15:55:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: el_GR\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: easy-g-maps\n"
+
+#. Plugin Name of the plugin
+#: easy-g-maps.php
+msgid "Easy G Maps"
+msgstr "Easy G Maps"
+
+#. Plugin URI of the plugin
+#: easy-g-maps.php
+msgid "https://headwall-hosting.com/plugins/easy-g-maps/"
+msgstr "https://headwall-hosting.com/plugins/easy-g-maps/"
+
+#. Description of the plugin
+#: easy-g-maps.php
+msgid "Easily add Google Maps to your content with a shortcode or a block. One settings page, one API key."
+msgstr "Προσθέστε εύκολα το Google Maps στο περιεχόμενό σας με έναν σύντομο κωδικό ή ένα μπλοκ. Μία σελίδα ρυθμίσεων, ένα κλειδί API."
+
+#. Author of the plugin
+#: easy-g-maps.php
+msgid "Paul Faulkner"
+msgstr "Paul Faulkner"
+
+#. Author URI of the plugin
+#: easy-g-maps.php
+msgid "https://headwall-hosting.com/a-web-guys-blog/"
+msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#: includes/class-admin-hooks.php:49
+msgid "Enter an API key first, then click Test key."
+msgstr "Εισάγετε πρώτα ένα κλειδί API και, στη συνέχεια, κάντε κλικ στην επιλογή «Δοκιμή κλειδιού»."
+
+#: includes/class-admin-hooks.php:50
+msgid "Loading Google Maps and checking APIs..."
+msgstr "Φόρτωση του Google Maps και έλεγχος των API..."
+
+#: includes/class-admin-hooks.php:51
+msgid "Maps JavaScript API: working"
+msgstr "API JavaScript για χάρτες: σε λειτουργία"
+
+#: includes/class-admin-hooks.php:52
+msgid "Maps JavaScript API: could not draw a test map"
+msgstr "API JavaScript για χάρτες: δεν ήταν δυνατή η σχεδίαση ενός δοκιμαστικού χάρτη"
+
+#: includes/class-admin-hooks.php:53
+msgid "Geocoding API: working"
+msgstr "API γεωκωδικοποίησης: σε λειτουργία"
+
+#: includes/class-admin-hooks.php:54
+msgid "Geocoding API: request denied - check the Geocoding API is enabled and this domain is allowed by the key's referrer restrictions."
+msgstr "API γεωκωδικοποίησης: το αίτημα απορρίφθηκε – βεβαιωθείτε ότι το API γεωκωδικοποίησης είναι ενεργοποιημένο και ότι ο συγκεκριμένος τομέας επιτρέπεται σύμφωνα με τους περιορισμούς παραπομπής του κλειδιού."
+
+#: includes/class-admin-hooks.php:55
+msgid "Geocoding API: error"
+msgstr "API γεωκωδικοποίησης: σφάλμα"
+
+#: includes/class-admin-hooks.php:56
+msgid "Places API: working"
+msgstr "API «Places»: σε λειτουργία"
+
+#: includes/class-admin-hooks.php:57
+msgid "Places API: request denied - check the Places API is enabled and this domain is allowed by the key's referrer restrictions."
+msgstr "API Places: το αίτημα απορρίφθηκε – βεβαιωθείτε ότι το API Places είναι ενεργοποιημένο και ότι ο συγκεκριμένος τομέας επιτρέπεται σύμφωνα με τους περιορισμούς παραπομπής του κλειδιού."
+
+#: includes/class-admin-hooks.php:58
+msgid "Places API: error"
+msgstr "API «Places»: σφάλμα"
+
+#: includes/class-admin-hooks.php:59
+msgid "Authentication failed - the key is invalid, or this domain is not allowed by the key's HTTP referrer restrictions."
+msgstr "Η πιστοποίηση απέτυχε — το κλειδί είναι άκυρο ή ο συγκεκριμένος τομέας δεν επιτρέπεται σύμφωνα με τους περιορισμούς παραπομπής HTTP του κλειδιού."
+
+#: includes/class-admin-hooks.php:60
+msgid "Check the key and its referrer restrictions in Google Cloud Console, then reload this page and test again."
+msgstr "Ελέγξτε το κλειδί και τους περιορισμούς αναφοράς του στην Κονσόλα του Google Cloud, στη συνέχεια ανανεώστε αυτή τη σελίδα και δοκιμάστε ξανά."
+
+#: includes/class-admin-hooks.php:61
+msgid "Could not load the Google Maps script. Check your network connection and the key."
+msgstr "Δεν ήταν δυνατή η φόρτωση του σενάριου του Google Maps. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και το κλειδί."
+
+#: includes/class-admin-hooks.php:62
+msgid "Note: Google Maps was already loaded on this page with an earlier key. Reload the page to test a changed key."
+msgstr "Σημείωση: Το Google Maps είχε ήδη φορτωθεί σε αυτή τη σελίδα με ένα προηγούμενο κλειδί. Ανανεώστε τη σελίδα για να δοκιμάσετε ένα διαφορετικό κλειδί."
+
+#: includes/class-admin-hooks.php:63
+msgid "Timed out waiting for Google Maps. Check the key, its referrer restrictions, and your network."
+msgstr "Η αναμονή για το Google Maps έληξε λόγω χρονικού ορίου. Ελέγξτε το κλειδί, τους περιορισμούς αναφοράς του και το δίκτυό σας."
+
+#: includes/class-frontend.php:49
+msgid "This map could not be displayed."
+msgstr "Δεν ήταν δυνατή η εμφάνιση αυτού του χάρτη."
+
+#. translators: %s is the plugin name, Easy G Maps
+#: includes/class-settings.php:223
+#, php-format
+msgid "%s Settings"
+msgstr "Ρυθμίσεις %s"
+
+#: views/settings-page.php:21
+msgid "Add your Google Maps API key below, then drop a map into any content with the [egm_map] shortcode or the Easy G Map block."
+msgstr "Προσθέστε παρακάτω το κλειδί API του Google Maps και, στη συνέχεια, ενσωματώστε έναν χάρτη σε οποιοδήποτε περιεχόμενο χρησιμοποιώντας τον σύντομο κωδικό [egm_map] ή το μπλοκ Easy G Map."
+
+#: views/settings-page.php:33
+msgid "Google Maps API key"
+msgstr "Κλειδί API του Google Maps"
+
+#: views/settings-page.php:35
+msgid "Restrict this key by HTTP referrer in Google Cloud Console. The key is sent to the browser whenever a map loads, so it is not a secret: the referrer restriction is what protects it."
+msgstr "Περιορίστε αυτό το κλειδί βάσει της πηγής αναφοράς HTTP στην Κονσόλα του Google Cloud. Το κλειδί αποστέλλεται στον περιηγητή κάθε φορά που φορτώνεται ένας χάρτης, οπότε δεν αποτελεί μυστικό: ο περιορισμός βάσει της πηγής αναφοράς είναι αυτό που το προστατεύει."
+
+#: views/settings-page.php:41
+msgctxt "settings field label; removing the plugin"
+msgid "Uninstall"
+msgstr "Απεγκατάσταση"
+
+#: views/settings-page.php:43
+msgid "Delete all plugin data when uninstalled"
+msgstr "Διαγραφή όλων των δεδομένων του πρόσθετου κατά την απεγκατάσταση"
+
+#: views/settings-page.php:44
+msgid "When ticked, deleting the plugin from the Plugins screen also deletes its settings, including the API key. Deactivating never deletes anything."
+msgstr "Όταν είναι επιλεγμένο αυτό το πλαίσιο, η διαγραφή του πρόσθετου από την οθόνη «Πρόσθετα» διαγράφει επίσης τις ρυθμίσεις του, συμπεριλαμβανομένου του κλειδιού API. Η απενεργοποίηση δεν διαγράφει ποτέ τίποτα."
+
+#: views/settings-page.php:49
+msgid "Save changes"
+msgstr "Αποθήκευση αλλαγών"
+
+#: views/settings-page.php:53
+msgid "Test your key"
+msgstr "Δοκιμάστε το κλειδί σας"
+
+#: views/settings-page.php:57
+msgid "This loads Google Maps in your browser using the key above and checks the Maps JavaScript, Geocoding, and Places APIs. Because the key is referrer-restricted, it can only be tested from the browser, not from the server."
+msgstr "Αυτή η λειτουργία φορτώνει το Google Maps στον περιηγητή σας χρησιμοποιώντας το παραπάνω κλειδί και ελέγχει τα API JavaScript, Geocoding και Places του Maps. Επειδή το κλειδί υπόκειται σε περιορισμό αναφοράς (referrer-restricted), μπορεί να δοκιμαστεί μόνο από τον περιηγητή και όχι από τον διακομιστή."
+
+#: views/settings-page.php:62
+msgctxt "button label; checks the API key"
+msgid "Test key"
+msgstr "Δοκιμαστικό κλειδί"
+
+#: views/settings-page.php:68
+msgid "Setting up your key"
+msgstr "Ρύθμιση του κλειδιού σας"
+
+#: views/settings-page.php:73
+msgid "In Google Cloud Console, create (or open) a project and generate an API key."
+msgstr "Στην Κονσόλα του Google Cloud, δημιουργήστε (ή ανοίξτε) ένα έργο και δημιουργήστε ένα κλειδί API."
+
+#: views/settings-page.php:77
+msgid "Enable these APIs for the project: Maps JavaScript API, Places API, and Geocoding API."
+msgstr "Ενεργοποιήστε τα ακόλουθα API για το έργο: Maps JavaScript API, Places API και Geocoding API."
+
+#: views/settings-page.php:81
+msgid "Under the key's Application restrictions, choose \"HTTP referrers\" and add your site domain (for example: *.example.com/*)."
+msgstr "Στην ενότητα «Περιορισμοί εφαρμογής» του κλειδιού, επιλέξτε «Παραπομπές HTTP» και προσθέστε τον τομέα του ιστότοπού σας (για παράδειγμα: *.example.com/*)."
+
+#: views/settings-page.php:85
+msgid "Paste the key above, save, then use the Test key button to confirm each API responds."
+msgstr "Επικολλήστε το παραπάνω κλειδί, αποθηκεύστε και, στη συνέχεια, χρησιμοποιήστε το κουμπί «Δοκιμή κλειδιού» για να επιβεβαιώσετε ότι κάθε API ανταποκρίνεται."
+
+#: views/settings-page.php:92
+msgid "Open Google Cloud Console credentials"
+msgstr "Διαπιστευτήρια πρόσβασης στην Κονσόλα Google Cloud"
+
+#: assets/admin/block.js:28
+msgid "Easy G Map"
+msgstr "Εύκολος χάρτης G"
+
+#: assets/admin/block.js:29
+msgid "Embed a Google Map by address, coordinates, or Place ID."
+msgstr "Ενσωμάτωση χάρτη Google με βάση τη διεύθυνση, τις συντεταγμένες ή το αναγνωριστικό τοποθεσίας."
+
+#: assets/admin/block.js:61
+msgid "Location"
+msgstr "Τοποθεσία"
+
+#: assets/admin/block.js:63
+msgid "Address"
+msgstr "Διεύθυνση"
+
+#: assets/admin/block.js:66
+msgid "A street address or place name (geocoded in the browser)."
+msgstr "Μια διεύθυνση ή ένα τοπωνύμιο (με γεωκωδικοποίηση στον περιηγητή)."
+
+#: assets/admin/block.js:68
+msgid "Latitude"
+msgstr "Γεωγραφικό πλάτος"
+
+#: assets/admin/block.js:69
+msgid "Longitude"
+msgstr "Γεωγραφικό μήκος"
+
+#: assets/admin/block.js:70
+msgid "Google Place ID"
+msgstr "Αναγνωριστικό τοποθεσίας Google"
+
+#: assets/admin/block.js:74
+msgid "Map"
+msgstr "Χάρτης"
+
+#: assets/admin/block.js:75
+msgid "Zoom"
+msgstr "Μεγέθυνση"
+
+#: assets/admin/block.js:77
+msgid "Map type"
+msgstr "Τύπος χάρτη"
+
+#: assets/admin/block.js:80
+msgid "Road map"
+msgstr "Οδικός χάρτης"
+
+#: assets/admin/block.js:81
+msgid "Satellite"
+msgstr "Δορυφόρος"
+
+#: assets/admin/block.js:82
+msgid "Hybrid"
+msgstr "Υβριδικό"
+
+#: assets/admin/block.js:83
+msgid "Terrain"
+msgstr "Οικόπεδο"
+
+#: assets/admin/block.js:88
+msgid "Height"
+msgstr "Ύψος"
+
+#: assets/admin/block.js:91
+msgid "e.g. 400px or 60vh."
+msgstr "π.χ. 400px ή 60vh."
+
+#: assets/admin/block.js:94
+msgid "Map name"
+msgstr "Όνομα χάρτη"
+
+#: assets/admin/block.js:97
+msgid "Used by PHP filters to add more markers in code."
+msgstr "Χρησιμοποιείται από τα φίλτρα της PHP για την προσθήκη επιπλέον δεικτών στον κώδικα."
+
+#: assets/admin/block.js:102
+msgid "Marker"
+msgstr "Επιλογή"
+
+#: assets/admin/block.js:103
+msgid "Show marker"
+msgstr "Εμφάνιση δείκτη"
+
+#: assets/admin/block.js:104
+msgid "Marker title"
+msgstr "Τίτλος δείκτη"
+
+#: assets/admin/block.js:105
+msgid "Marker text"
+msgstr "Επιλογή κειμένου"
+
+#: assets/admin/block.js:116
+msgid "Add your Google Maps API key in Settings → Easy G Maps to see a preview."
+msgstr "Προσθέστε το κλειδί API του Google Maps στις «Ρυθμίσεις» → «Easy G Maps» για να δείτε μια προεπισκόπηση."
+
+#: assets/admin/block.js:122
+msgid "Enter an address, coordinates, or a Place ID to display a map."
+msgstr "Εισάγετε μια διεύθυνση, συντεταγμένες ή ένα αναγνωριστικό τοποθεσίας για να εμφανιστεί ένας χάρτης."

@@ -11,7 +11,7 @@ Easy G Maps is a standard WordPress plugin. You install it like any other plugin
 ## Install from a zip
 
 1. Download `easy-g-maps.zip` from the [GitHub Releases page](https://github.com/headwalluk/easy-g-maps/releases).
-2. In WordPress admin, go to **Plugins → Add New → Upload Plugin**.
+2. In WordPress admin, go to **Plugins → Add New Plugin → Upload Plugin**.
 3. Choose the zip, click **Install Now**, then **Activate**.
 
 ## Install manually (FTP / SSH)
@@ -29,7 +29,7 @@ Easy G Maps is a standard WordPress plugin. You install it like any other plugin
 
 ## Updating
 
-New versions are offered on the normal **Dashboard → Updates** and **Plugins** screens, fetched from the plugin's [GitHub Releases](https://github.com/headwalluk/easy-g-maps/releases). An update is only offered to a site that meets its PHP and WordPress requirements. You can also re-upload a newer zip by hand. Settings are kept across updates.
+New versions are offered on the normal **Dashboard → Updates** and **Plugins** screens, fetched from the plugin's [GitHub Releases](https://github.com/headwalluk/easy-g-maps/releases). Each update tells WordPress which PHP and WordPress versions it needs, and WordPress won't auto-update a site that falls short. You can also re-upload a newer zip by hand. Settings are kept across updates.
 
 To check for updates, the site asks GitHub's API for the latest release. GitHub sees the server's IP address and nothing else: the request identifies itself only as `WordPress`, not by your site's URL. To turn update checks off on a site, see [`easy_g_maps_updater_enabled`](developers/hooks-and-filters.md#easy_g_maps_updater_enabled).
 

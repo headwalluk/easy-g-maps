@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-01
+
 **Breaking: the plugin now needs PHP 8.2 and WordPress 6.9.** Sites below either floor stop being offered updates.
 
 ### Added
@@ -24,6 +26,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `readme.txt`. The plugin isn't on wordpress.org; `README.md`, `CHANGELOG.md` and `docs/` cover it.
 
+### Known issues
+
+- In current versions of the block editor, the Easy G Map block's preview may not draw the map. Saved settings and the published page are unaffected. Since 1.0.0.
+
 ## [1.0.0] — 2026-06-01
 
 ### Added
@@ -38,4 +44,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Self-updates from GitHub Releases: the plugin checks its release feed and installs new versions through the normal WordPress plugin-update screen. Disable per-site with the `easy_g_maps_updater_enabled` filter.
 - A tag-triggered release workflow that builds and attaches the distribution zip each release.
 
+[Unreleased]: https://github.com/headwalluk/easy-g-maps/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/headwalluk/easy-g-maps/releases/tag/v2.0.0
 [1.0.0]: https://github.com/headwalluk/easy-g-maps/releases/tag/v1.0.0
