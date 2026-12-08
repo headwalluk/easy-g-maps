@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The block's labels are now translated. They were never loaded for translation before; they now come from PHP with context for translators, so wp-translate picks them up.
+
 ## [2.0.0] — 2026-12-01
 
 **Breaking: the plugin now needs PHP 8.2 and WordPress 6.9.** Sites below either floor stop being offered updates.

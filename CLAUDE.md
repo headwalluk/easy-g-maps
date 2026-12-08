@@ -87,7 +87,9 @@ this into a server-side AJAX call.
 
 - The block has no `width` or `marker_color` controls; block maps are always full width
 - `marker_color` is passed to the markers filter but not drawn (needs `AdvancedMarkerElement`)
-- `assets/admin/block.js` predates the current block editor and is due a rework
+- `assets/admin/block.js` predates the current block editor and is due a rework: its
+  `ServerSideRender` preview doesn't draw in the iframed editor. Its strings, defaults and map
+  types come from PHP in `egmBlock` (`Admin_Hooks::enqueue_block_editor_assets()`)
 
 ## Docs
 

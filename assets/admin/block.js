@@ -3,9 +3,10 @@
  *
  * A dynamic block: edit() shows sidebar controls plus a live ServerSideRender
  * preview (which reuses the PHP renderer), and save() returns null so the
- * server renders the final output.
+ * server renders the final output. Strings, defaults and map types come from
+ * PHP in window.egmBlock (Admin_Hooks::enqueue_block_editor_assets()).
  */
-( function ( blocks, element, blockEditor, components, serverSideRender, i18n ) {
+( function ( blocks, element, blockEditor, components, serverSideRender ) {
 	'use strict';
 
 	var el = element.createElement;
@@ -19,14 +20,16 @@
 	var ToggleControl = components.ToggleControl;
 	var Notice = components.Notice;
 	var ServerSideRender = serverSideRender;
-	var __ = i18n.__;
 
-	var hasKey = !! ( window.egmBlock && window.egmBlock.hasKey );
+	var config = window.egmBlock || {};
+	var strings = config.i18n || {};
+	var defaults = config.defaults || {};
+	var hasKey = !! config.hasKey;
 
 	registerBlockType( 'easy-g-maps/map', {
 		apiVersion: 2,
-		title: __( 'Easy G Map', 'easy-g-maps' ),
-		description: __( 'Embed a Google Map by address, coordinates, or Place ID.', 'easy-g-maps' ),
+		title: strings.title,
+		description: strings.description,
 		icon: 'location-alt',
 		category: 'embed',
 		attributes: {
@@ -35,16 +38,16 @@
 			lat: { type: 'string', default: '' },
 			lng: { type: 'string', default: '' },
 			placeId: { type: 'string', default: '' },
-			zoom: { type: 'number', default: 14 },
-			height: { type: 'string', default: '400px' },
-			mapType: { type: 'string', default: 'roadmap' },
+			zoom: { type: 'number', default: defaults.zoom },
+			height: { type: 'string', default: defaults.height },
+			mapType: { type: 'string', default: defaults.mapType },
 			marker: { type: 'boolean', default: true },
 			markerTitle: { type: 'string', default: '' },
 			markerText: { type: 'string', default: '' }
 		},
 
 		edit: function ( props ) {
-			var a = props.attributes;
+			var attributes = props.attributes;
 			var set = function ( key ) {
 				return function ( value ) {
 					var update = {};
@@ -58,71 +61,64 @@
 				{},
 				el(
 					PanelBody,
-					{ title: __( 'Location', 'easy-g-maps' ), initialOpen: true },
+					{ title: strings.locationPanel, initialOpen: true },
 					el( TextControl, {
-						label: __( 'Address', 'easy-g-maps' ),
-						value: a.address,
+						label: strings.address,
+						value: attributes.address,
 						onChange: set( 'address' ),
-						help: __( 'A street address or place name (geocoded in the browser).', 'easy-g-maps' )
+						help: strings.addressHelp
 					} ),
-					el( TextControl, { label: __( 'Latitude', 'easy-g-maps' ), value: a.lat, onChange: set( 'lat' ) } ),
-					el( TextControl, { label: __( 'Longitude', 'easy-g-maps' ), value: a.lng, onChange: set( 'lng' ) } ),
-					el( TextControl, { label: __( 'Google Place ID', 'easy-g-maps' ), value: a.placeId, onChange: set( 'placeId' ) } )
+					el( TextControl, { label: strings.latitude, value: attributes.lat, onChange: set( 'lat' ) } ),
+					el( TextControl, { label: strings.longitude, value: attributes.lng, onChange: set( 'lng' ) } ),
+					el( TextControl, { label: strings.placeId, value: attributes.placeId, onChange: set( 'placeId' ) } )
 				),
 				el(
 					PanelBody,
-					{ title: __( 'Map', 'easy-g-maps' ), initialOpen: false },
-					el( RangeControl, { label: __( 'Zoom', 'easy-g-maps' ), value: a.zoom, min: 1, max: 21, onChange: set( 'zoom' ) } ),
+					{ title: strings.mapPanel, initialOpen: false },
+					el( RangeControl, {
+						label: strings.zoom,
+						value: attributes.zoom,
+						min: defaults.zoomMin,
+						max: defaults.zoomMax,
+						onChange: set( 'zoom' )
+					} ),
 					el( SelectControl, {
-						label: __( 'Map type', 'easy-g-maps' ),
-						value: a.mapType,
-						options: [
-							{ label: __( 'Road map', 'easy-g-maps' ), value: 'roadmap' },
-							{ label: __( 'Satellite', 'easy-g-maps' ), value: 'satellite' },
-							{ label: __( 'Hybrid', 'easy-g-maps' ), value: 'hybrid' },
-							{ label: __( 'Terrain', 'easy-g-maps' ), value: 'terrain' }
-						],
+						label: strings.mapType,
+						value: attributes.mapType,
+						options: config.mapTypes || [],
 						onChange: set( 'mapType' )
 					} ),
 					el( TextControl, {
-						label: __( 'Height', 'easy-g-maps' ),
-						value: a.height,
+						label: strings.height,
+						value: attributes.height,
 						onChange: set( 'height' ),
-						help: __( 'e.g. 400px or 60vh.', 'easy-g-maps' )
+						help: strings.heightHelp
 					} ),
 					el( TextControl, {
-						label: __( 'Map name', 'easy-g-maps' ),
-						value: a.mapName,
+						label: strings.mapName,
+						value: attributes.mapName,
 						onChange: set( 'mapName' ),
-						help: __( 'Used by PHP filters to add more markers in code.', 'easy-g-maps' )
+						help: strings.mapNameHelp
 					} )
 				),
 				el(
 					PanelBody,
-					{ title: __( 'Marker', 'easy-g-maps' ), initialOpen: false },
-					el( ToggleControl, { label: __( 'Show marker', 'easy-g-maps' ), checked: a.marker, onChange: set( 'marker' ) } ),
-					el( TextControl, { label: __( 'Marker title', 'easy-g-maps' ), value: a.markerTitle, onChange: set( 'markerTitle' ) } ),
-					el( TextControl, { label: __( 'Marker text', 'easy-g-maps' ), value: a.markerText, onChange: set( 'markerText' ) } )
+					{ title: strings.markerPanel, initialOpen: false },
+					el( ToggleControl, { label: strings.showMarker, checked: attributes.marker, onChange: set( 'marker' ) } ),
+					el( TextControl, { label: strings.markerTitle, value: attributes.markerTitle, onChange: set( 'markerTitle' ) } ),
+					el( TextControl, { label: strings.markerText, value: attributes.markerText, onChange: set( 'markerText' ) } )
 				)
 			);
 
-			var hasLocation = a.address || a.placeId || ( a.lat && a.lng );
+			var hasLocation = attributes.address || attributes.placeId || ( attributes.lat && attributes.lng );
 
 			var preview;
 			if ( ! hasKey ) {
-				preview = el(
-					Notice,
-					{ status: 'warning', isDismissible: false },
-					__( 'Add your Google Maps API key in Settings → Easy G Maps to see a preview.', 'easy-g-maps' )
-				);
+				preview = el( Notice, { status: 'warning', isDismissible: false }, strings.noKey );
 			} else if ( ! hasLocation ) {
-				preview = el(
-					Notice,
-					{ status: 'info', isDismissible: false },
-					__( 'Enter an address, coordinates, or a Place ID to display a map.', 'easy-g-maps' )
-				);
+				preview = el( Notice, { status: 'info', isDismissible: false }, strings.noLocation );
 			} else {
-				preview = el( ServerSideRender, { block: 'easy-g-maps/map', attributes: a } );
+				preview = el( ServerSideRender, { block: 'easy-g-maps/map', attributes: attributes } );
 			}
 
 			return el( 'div', useBlockProps(), inspector, preview );
@@ -137,6 +133,5 @@
 	window.wp.element,
 	window.wp.blockEditor,
 	window.wp.components,
-	window.wp.serverSideRender,
-	window.wp.i18n
+	window.wp.serverSideRender
 ) );

@@ -73,7 +73,7 @@ class Admin_Hooks {
 		wp_enqueue_script(
 			HANDLE_BLOCK,
 			EGM_URL . 'assets/admin/block.js',
-			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n' ),
+			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render' ),
 			EGM_VERSION,
 			true
 		);
@@ -82,10 +82,69 @@ class Admin_Hooks {
 			HANDLE_BLOCK,
 			'egmBlock',
 			array(
-				'hasKey' => Plugin::instance()->get_settings()->has_api_key(),
+				'hasKey'   => Plugin::instance()->get_settings()->has_api_key(),
+				'defaults' => array(
+					'zoom'    => DEFAULT_ZOOM,
+					'zoomMin' => ZOOM_MIN,
+					'zoomMax' => ZOOM_MAX,
+					'height'  => DEFAULT_HEIGHT,
+					'mapType' => DEFAULT_MAP_TYPE,
+				),
+				'mapTypes' => $this->get_map_type_options(),
+				'i18n'     => array(
+					'title'         => BLOCK_TITLE,
+					'description'   => __( 'Embed a Google Map by address, coordinates, or Place ID.', 'easy-g-maps' ),
+					'locationPanel' => _x( 'Location', 'block sidebar panel; where the map points', 'easy-g-maps' ),
+					'mapPanel'      => _x( 'Map', 'block sidebar panel; map display options', 'easy-g-maps' ),
+					'markerPanel'   => _x( 'Marker', 'block sidebar panel; the map pin', 'easy-g-maps' ),
+					'address'       => _x( 'Address', 'block field label; postal address', 'easy-g-maps' ),
+					'addressHelp'   => __( 'A street address or place name (geocoded in the browser).', 'easy-g-maps' ),
+					'latitude'      => _x( 'Latitude', 'block field label; map coordinate', 'easy-g-maps' ),
+					'longitude'     => _x( 'Longitude', 'block field label; map coordinate', 'easy-g-maps' ),
+					'placeId'       => _x( 'Google Place ID', 'block field label', 'easy-g-maps' ),
+					'zoom'          => _x( 'Zoom', 'block field label; map zoom level', 'easy-g-maps' ),
+					'mapType'       => _x( 'Map type', 'block field label; road map, satellite and so on', 'easy-g-maps' ),
+					'height'        => _x( 'Height', 'block field label; height of the map', 'easy-g-maps' ),
+					'heightHelp'    => __( 'For example 400px or 60vh.', 'easy-g-maps' ),
+					'mapName'       => _x( 'Map name', 'block field label; identifier for developers', 'easy-g-maps' ),
+					'mapNameHelp'   => __( 'Used by PHP filters to add more markers in code.', 'easy-g-maps' ),
+					'showMarker'    => _x( 'Show marker', 'block toggle label; show the map pin', 'easy-g-maps' ),
+					'markerTitle'   => _x( 'Marker title', 'block field label; heading of the map pin popup', 'easy-g-maps' ),
+					'markerText'    => _x( 'Marker text', 'block field label; body of the map pin popup', 'easy-g-maps' ),
+					'noKey'         => sprintf(
+						/* translators: %s is the plugin name, Easy G Maps */
+						__( 'Add your Google Maps API key in Settings → %s to see a preview.', 'easy-g-maps' ),
+						PLUGIN_NAME
+					),
+					'noLocation'    => __( 'Enter an address, coordinates, or a Place ID to display a map.', 'easy-g-maps' ),
+				),
 			)
 		);
 
 		Plugin::instance()->get_frontend()->enqueue_map_assets();
+	}
+
+	/**
+	 * Get the map types as select options, value and translated label.
+	 *
+	 * @return array<int,array{value: string, label: string}>
+	 */
+	private function get_map_type_options(): array {
+		$labels  = array(
+			'roadmap'   => _x( 'Road map', 'Google map type', 'easy-g-maps' ),
+			'satellite' => _x( 'Satellite', 'Google map type', 'easy-g-maps' ),
+			'hybrid'    => _x( 'Hybrid', 'Google map type; satellite with road names', 'easy-g-maps' ),
+			'terrain'   => _x( 'Terrain', 'Google map type; physical relief', 'easy-g-maps' ),
+		);
+		$options = array();
+
+		foreach ( MAP_TYPES as $map_type ) {
+			$options[] = array(
+				'value' => $map_type,
+				'label' => $labels[ $map_type ] ?? $map_type,
+			);
+		}
+
+		return $options;
 	}
 }

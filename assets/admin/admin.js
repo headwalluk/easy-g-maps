@@ -170,7 +170,7 @@
 		var mapError = '';
 		try {
 			var probe = document.createElement( 'div' );
-			probe.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
+			probe.style.cssText = 'position:absolute;inset-inline-start:-9999px;width:1px;height:1px;';
 			document.body.appendChild( probe );
 			new google.maps.Map( probe, { center: { lat: 51.5074, lng: -0.1278 }, zoom: 8 } );
 		} catch ( error ) {

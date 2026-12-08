@@ -42,9 +42,16 @@ const SHORTCODE_TAG = 'egm_map';
 const BLOCK_NAME    = 'easy-g-maps/map';
 
 /**
+ * Block title, a product name: never translated.
+ */
+const BLOCK_TITLE = 'Easy G Map';
+
+/**
  * Map defaults and allowed values.
  */
 const DEFAULT_ZOOM     = 14;
+const ZOOM_MIN         = 1;
+const ZOOM_MAX         = 21;
 const DEFAULT_HEIGHT   = '400px';
 const DEFAULT_WIDTH    = '100%';
 const DEFAULT_MAP_TYPE = 'roadmap';
