@@ -1,43 +1,241 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el_GR\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-08T10:49:01+00:00\n"
+"POT-Creation-Date: 2026-12-01T15:55:09+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Easy G Maps 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-g-maps\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T15:55:09+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Language: el_GR\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: easy-g-maps\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:3
 msgid "Easy G Maps"
 msgstr "Easy G Maps"
 
 #. Plugin URI of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:4
 msgid "https://headwall-hosting.com/plugins/easy-g-maps/"
 msgstr "https://headwall-hosting.com/plugins/easy-g-maps/"
 
 #. Description of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:5
 msgid "Easily add Google Maps to your content with a shortcode or a block. One settings page, one API key."
 msgstr "Προσθέστε εύκολα το Google Maps στο περιεχόμενό σας με έναν σύντομο κωδικό ή ένα μπλοκ. Μία σελίδα ρυθμίσεων, ένα κλειδί API."
 
 #. Author of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:9
 msgid "Paul Faulkner"
 msgstr "Paul Faulkner"
 
 #. Author URI of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:10
 msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#: includes/class-abilities.php:34
+msgid "Find, add, change and remove Google Maps in posts and pages."
+msgstr "Εύρεση, προσθήκη, τροποποίηση και διαγραφή του Google Maps σε αναρτήσεις και σελίδες."
+
+#: includes/class-abilities.php:48
+msgid "The ID of the post, page or other content holding the maps."
+msgstr "Ο κωδικός αναγνώρισης της ανάρτησης, της σελίδας ή άλλου περιεχομένου που περιλαμβάνει τους χάρτες."
+
+#: includes/class-abilities.php:53
+msgid "The map's index in the content, from easy-g-maps/list-maps: 0 is the first map."
+msgstr "Ο αριθμός καταχώρισης του χάρτη στον κατάλογο περιεχομένων, από το easy-g-maps/list-maps: το 0 αντιστοιχεί στον πρώτο χάρτη."
+
+#: includes/class-abilities.php:58
+msgid "Return the result without saving the post."
+msgstr "Επιστροφή του αποτελέσματος χωρίς αποθήκευση της ανάρτησης."
+
+#: includes/class-abilities.php:63
+msgid "Get the Google Maps configuration"
+msgstr "Λήψη των ρυθμίσεων του Google Maps"
+
+#: includes/class-abilities.php:64
+msgid "Returns whether a Google Maps API key is saved (maps show nothing without one), the default and allowed map attribute values, the attributes the block lacks, and the post types maps can be placed in. Call this first."
+msgstr "Επιστρέφει αν έχει αποθηκευτεί κλειδί API του Google Maps (χωρίς αυτό, οι χάρτες δεν εμφανίζουν τίποτα), τις προεπιλεγμένες και επιτρεπόμενες τιμές των χαρακτηριστικών του χάρτη, τα χαρακτηριστικά που λείπουν από το μπλοκ, καθώς και τους τύπους δημοσιεύσεων στους οποίους μπορούν να τοποθετηθούν οι χάρτες. Καλέστε αυτή τη συνάρτηση πρώτα."
+
+#: includes/class-abilities.php:73
+msgid "Find content with Google Maps"
+msgstr "Εύρεση περιεχομένου με το Google Maps"
+
+#: includes/class-abilities.php:74
+msgid "Lists the posts, pages and other content whose content holds an Easy G Maps block or [egm_map] shortcode, with how many maps each holds. Only content the current user can edit is listed. Maps placed in Elementor widgets, theme templates or widget areas are not found."
+msgstr "Παρουσιάζει τις αναρτήσεις, τις σελίδες και το λοιπό περιεχόμενο που περιέχει ένα μπλοκ Easy G Maps ή τον σύντομο κώδικα [egm_map], μαζί με τον αριθμό των χαρτών που περιλαμβάνει το καθένα. Εμφανίζεται μόνο το περιεχόμενο που μπορεί να επεξεργαστεί ο τρέχων χρήστης. Οι χάρτες που έχουν τοποθετηθεί σε widget του Elementor, σε πρότυπα θέματος ή σε περιοχές widget δεν εμφανίζονται."
+
+#: includes/class-abilities.php:81
+msgid "Only content of this post type."
+msgstr "Μόνο περιεχόμενο αυτού του τύπου ανάρτησης."
+
+#: includes/class-abilities.php:105
+msgid "List the Google Maps in a post"
+msgstr "Αναφέρετε τους χάρτες του Google Maps σε μια ανάρτηση"
+
+#: includes/class-abilities.php:106
+msgid "Lists every Easy G Maps block and [egm_map] shortcode in one post's content, in order, with its index, format, attributes and markup. Use the index with easy-g-maps/update-map and easy-g-maps/remove-map."
+msgstr "Παραθέτει όλα τα μπλοκ του Easy G Maps και τους σύντομους κωδικούς [egm_map] στο περιεχόμενο μιας ανάρτησης, κατά σειρά, μαζί με τον δείκτη, τη μορφή, τα χαρακτηριστικά και τη σήμανσή τους. Χρησιμοποιήστε τον δείκτη με τις λειτουργίες easy-g-maps/update-map και easy-g-maps/remove-map."
+
+#: includes/class-abilities.php:122
+msgid "Whether the content is written in blocks; when false it is classic-editor content."
+msgstr "Αν το περιεχόμενο είναι γραμμένο σε ενότητες· όταν η τιμή είναι «false», πρόκειται για περιεχόμενο του κλασικού επεξεργαστή."
+
+#: includes/class-abilities.php:136
+msgid "Build Google Map markup"
+msgstr "Δημιουργία κώδικα για το Google Maps"
+
+#: includes/class-abilities.php:137
+msgid "Returns the [egm_map] shortcode or block markup for a set of map attributes, without saving anything. Use it to place a map somewhere the other abilities can't reach, such as an Elementor shortcode widget or a text widget."
+msgstr "Επιστρέφει τον κωδικό σύντομης χρήσης [egm_map] ή τη σήμανση μπλοκ για ένα σύνολο χαρακτηριστικών χάρτη, χωρίς να αποθηκεύει τίποτα. Χρησιμοποιήστε τον για να τοποθετήσετε έναν χάρτη σε σημείο όπου οι άλλες λειτουργίες δεν έχουν πρόσβαση, όπως ένα widget κωδικού σύντομης χρήσης του Elementor ή ένα widget κειμένου."
+
+#: includes/class-abilities.php:164
+msgid "Add a Google Map to a post"
+msgstr "Προσθήκη χάρτη Google σε μια ανάρτηση"
+
+#: includes/class-abilities.php:165
+msgid "Adds a map to the start or end of a post's content and saves the post, which keeps a revision of the previous content. The format defaults to a block in block-editor content and a shortcode in classic-editor content."
+msgstr "Προσθέτει έναν χάρτη στην αρχή ή στο τέλος του περιεχομένου μιας ανάρτησης και αποθηκεύει την ανάρτηση, διατηρώντας έτσι μια αναθεώρηση του προηγούμενου περιεχομένου. Η προεπιλεγμένη μορφή είναι ένα μπλοκ στο περιεχόμενο του επεξεργαστή μπλοκ και ένας σύντομος κωδικός στο περιεχόμενο του κλασικού επεξεργαστή."
+
+#: includes/class-abilities.php:193
+msgid "Change a Google Map in a post"
+msgstr "Αλλαγή ενός χάρτη Google σε μια ανάρτηση"
+
+#: includes/class-abilities.php:194
+msgid "Changes the attributes of one map in a post and saves the post, which keeps a revision of the previous content. Attributes given are merged into the map's own; an attribute set to null is removed, so it takes its default. Give format to convert a shortcode to a block or back."
+msgstr "Αλλάζει τα χαρακτηριστικά ενός χάρτη σε μια ανάρτηση και αποθηκεύει την ανάρτηση, διατηρώντας μια αναθεώρηση του προηγούμενου περιεχομένου. Τα χαρακτηριστικά που καθορίζονται συγχωνεύονται με τα δικά του χάρτη· ένα χαρακτηριστικό που έχει οριστεί ως null αφαιρείται, οπότε λαμβάνει την προεπιλεγμένη τιμή του. Καθορίζει τη μορφή για τη μετατροπή ενός shortcode σε μπλοκ ή το αντίστροφο."
+
+#: includes/class-abilities.php:204
+msgid "Replace all the map's attributes with those given, instead of merging."
+msgstr "Αντικαταστήστε όλα τα χαρακτηριστικά του χάρτη με τα δεδομένα, αντί να τα συγχωνεύσετε."
+
+#: includes/class-abilities.php:209
+msgid "Convert the map to this format. A shortcode can become a block only when it stands alone: in its own Shortcode block, or on its own line in classic-editor content."
+msgstr "Μετατρέψτε τον χάρτη σε αυτή τη μορφή. Ένας σύντομος κωδικός μπορεί να μετατραπεί σε μπλοκ μόνο όταν βρίσκεται μόνος του: στο δικό του μπλοκ «Σύντομος κωδικός» ή σε ξεχωριστή γραμμή στο περιεχόμενο του κλασικού επεξεργαστή."
+
+#: includes/class-abilities.php:223
+msgid "Remove a Google Map from a post"
+msgstr "Αφαίρεση χάρτη Google Map από μια ανάρτηση"
+
+#: includes/class-abilities.php:224
+msgid "Removes one map from a post and saves the post, which keeps a revision of the previous content. A shortcode in its own Shortcode block is removed with the block. The maps after it move up one index."
+msgstr "Αφαιρεί έναν χάρτη από μια ανάρτηση και αποθηκεύει την ανάρτηση, διατηρώντας έτσι μια αναθεώρηση του προηγούμενου περιεχομένου. Ένας σύντομος κωδικός που βρίσκεται στο δικό του μπλοκ «Σύντομοι κωδικοί» αφαιρείται μαζί με το μπλοκ. Οι χάρτες που ακολουθούν μετακινούνται μία θέση προς τα πάνω."
+
+#. translators: %s is the plugin name, Easy G Maps
+#: includes/class-abilities.php:265
+#, php-format
+msgid "You are not allowed to use %s."
+msgstr "Δεν επιτρέπεται η χρήση του %s."
+
+#: includes/class-abilities.php:271
+msgid "You are not allowed to edit this post."
+msgstr "Δεν επιτρέπεται να επεξεργαστείτε αυτήν την ανάρτηση."
+
+#. translators: %d is the most posts one search may cover
+#: includes/class-abilities.php:356
+#, php-format
+msgid "More than %d posts hold maps. Narrow the search with post_type."
+msgstr "Περισσότερες από %d αναρτήσεις περιέχουν χάρτες. Περιορίστε την αναζήτηση χρησιμοποιώντας το post_type."
+
+#: includes/class-abilities.php:538
+msgid "This shortcode sits inside other content, such as a paragraph, so it can't become a block. Remove it and add a block map instead."
+msgstr "Αυτός ο σύντομος κωδικός βρίσκεται μέσα σε άλλο περιεχόμενο, όπως μια παράγραφο, και γι’ αυτό δεν μπορεί να μετατραπεί σε μπλοκ. Διαγράψτε τον και προσθέστε αντ’ αυτού ένα μπλοκ χάρτη."
+
+#: includes/class-abilities.php:602
+msgid "The post could not be saved."
+msgstr "Δεν ήταν δυνατή η αποθήκευση της ανάρτησης."
+
+#: includes/class-abilities.php:641
+msgid "No post has that ID."
+msgstr "Δεν υπάρχει ανάρτηση με αυτό το αναγνωριστικό."
+
+#. translators: %s is a post type slug, such as attachment
+#: includes/class-abilities.php:646
+#, php-format
+msgid "Maps can't be placed in content of type %s."
+msgstr "Οι χάρτες δεν μπορούν να τοποθετηθούν σε περιεχόμενο τύπου %s."
+
+#: includes/class-abilities.php:650
+msgid "That post is in the trash."
+msgstr "Αυτή η ανάρτηση βρίσκεται στον κάδο απορριμμάτων."
+
+#. translators: %d is how many maps the post holds
+#: includes/class-abilities.php:676
+#, php-format
+msgid "No map has that index. The post holds %d map."
+msgid_plural "No map has that index. The post holds %d maps."
+msgstr[0] "Κανένας χάρτης δεν έχει αυτόν τον δείκτη. Η ανάρτηση περιέχει %d χάρτη."
+msgstr[1] "Κανένας χάρτης δεν έχει αυτόν τον δείκτη. Η ανάρτηση περιέχει %d χάρτες."
+
+#: includes/class-abilities.php:910
+msgid "Map attributes, named as in the [egm_map] shortcode. A map needs an address, a place_id, or lat and lng. Leave an attribute out, or set it to null, for its default."
+msgstr "Χαρακτηριστικά χάρτη, με τις ονομασίες που αναφέρονται στον σύντομο κωδικό [egm_map]. Ένας χάρτης απαιτεί μια διεύθυνση, ένα place_id ή συντεταγμένες lat και lng. Αν παραλείψετε ένα χαρακτηριστικό ή το ορίσετε ως null, θα χρησιμοποιηθεί η προεπιλεγμένη τιμή του."
+
+#: includes/class-abilities.php:916
+msgid "A name developers' PHP code can use to add markers to this map. Letters, digits, hyphens and underscores."
+msgstr "Ένα όνομα που μπορεί να χρησιμοποιήσει ο κώδικας PHP των προγραμματιστών για την προσθήκη δεικτών σε αυτόν τον χάρτη. Γράμματα, ψηφία, παύλες και κάτω παύλες."
+
+#: includes/class-abilities.php:918
+msgid "A street address or place name, geocoded in the visitor's browser."
+msgstr "Μια διεύθυνση ή ένα τοπωνύμιο, για το οποίο έχει πραγματοποιηθεί γεωκωδικοποίηση στον περιηγητή του επισκέπτη."
+
+#: includes/class-abilities.php:933
+msgid "A Google Place ID."
+msgstr "Ένα αναγνωριστικό Google Place."
+
+#: includes/class-abilities.php:943
+msgid "A CSS length, such as 400px or 60vh. A bare number is pixels."
+msgstr "Ένα μήκος CSS, όπως 400px ή 60vh. Ένας απλός αριθμός αντιστοιχεί σε εικονοστοιχεία."
+
+#: includes/class-abilities.php:948
+msgid "A CSS length, such as 100% or 600px. Shortcode only."
+msgstr "Ένα μήκος CSS, όπως 100% ή 600px. Μόνο σύντομος κωδικός."
+
+#: includes/class-abilities.php:956
+msgid "Whether to show a marker at the location."
+msgstr "Αν θα εμφανίζεται ένας δείκτης στη συγκεκριμένη θέση."
+
+#: includes/class-abilities.php:958
+msgid "Heading of the marker's popup, also shown on hover."
+msgstr "Τίτλος του αναδυόμενου παραθύρου του δείκτη, ο οποίος εμφανίζεται επίσης όταν το ποντίκι περνάει από πάνω."
+
+#: includes/class-abilities.php:959
+msgid "Body text of the marker's popup. Plain text."
+msgstr "Κύριο κείμενο του αναδυόμενου παραθύρου του δείκτη. Απλό κείμενο."
+
+#: includes/class-abilities.php:963
+msgid "A colour, such as #d33 or red. Shortcode only, and not yet drawn on the map."
+msgstr "Ένα χρώμα, όπως το #d33 ή το κόκκινο. Μόνο ως σύντομος κωδικός, και δεν έχει ακόμη απεικονιστεί στον χάρτη."
+
+#: includes/class-abilities.php:988
+msgid "The attributes set in the markup, named as in the shortcode. Those left out take their defaults."
+msgstr "Τα χαρακτηριστικά που ορίζονται στη σήμανση, με τα ονόματα που αναφέρονται στον σύντομο κωδικό. Όσα παραλείπονται λαμβάνουν τις προεπιλεγμένες τιμές τους."
+
+#: includes/class-abilities.php:1009
+msgid "Whether the content changed. When false, nothing was saved."
+msgstr "Αν το περιεχόμενο άλλαξε. Όταν η τιμή είναι «false», δεν αποθηκεύτηκε τίποτα."
+
+#: includes/class-abilities.php:1015
+msgid "How many maps the post holds afterwards."
+msgstr "Πόσους χάρτες περιέχει η ανάρτηση στη συνέχεια."
+
+#: includes/class-abilities.php:1019
+msgid "The newest revision after saving, or null if nothing was saved or revisions are off."
+msgstr "Η πιο πρόσφατη αναθεώρηση μετά την αποθήκευση, ή null αν δεν αποθηκεύτηκε τίποτα ή αν η λειτουργία αναθεωρήσεων είναι απενεργοποιημένη."
+
+#: includes/class-abilities.php:1037
+msgid "How many posts matched, before limit and offset."
+msgstr "Πόσες αναρτήσεις αντιστοιχούσαν, πριν από το όριο και τη μετατόπιση."
+
+#: includes/class-abilities.php:1076
+msgid "Whether a Google Maps API key is saved. Without one, maps render as empty boxes; an administrator adds it at settings_url."
+msgstr "Εάν έχει αποθηκευτεί κλειδί API του Google Maps. Χωρίς αυτό, οι χάρτες εμφανίζονται ως κενά πλαίσια· ο διαχειριστής το προσθέτει στη διεύθυνση settings_url."
 
 #: includes/class-admin-hooks.php:49
 msgid "Enter an API key first, then click Test key."
@@ -99,9 +297,151 @@ msgstr "Σημείωση: Το Google Maps είχε ήδη φορτωθεί σε
 msgid "Timed out waiting for Google Maps. Check the key, its referrer restrictions, and your network."
 msgstr "Η αναμονή για το Google Maps έληξε λόγω χρονικού ορίου. Ελέγξτε το κλειδί, τους περιορισμούς αναφοράς του και το δίκτυό σας."
 
+#: includes/class-admin-hooks.php:96
+msgid "Embed a Google Map by address, coordinates, or Place ID."
+msgstr "Ενσωμάτωση χάρτη Google με βάση τη διεύθυνση, τις συντεταγμένες ή το αναγνωριστικό τοποθεσίας."
+
+#: includes/class-admin-hooks.php:97
+msgctxt "block sidebar panel; where the map points"
+msgid "Location"
+msgstr "Τοποθεσία"
+
+#: includes/class-admin-hooks.php:98
+msgctxt "block sidebar panel; map display options"
+msgid "Map"
+msgstr "Χάρτης"
+
+#: includes/class-admin-hooks.php:99
+msgctxt "block sidebar panel; the map pin"
+msgid "Marker"
+msgstr "Σημείο"
+
+#: includes/class-admin-hooks.php:100
+msgctxt "block field label; postal address"
+msgid "Address"
+msgstr "Διεύθυνση"
+
+#: includes/class-admin-hooks.php:101
+msgid "A street address or place name (geocoded in the browser)."
+msgstr "Μια διεύθυνση ή ένα τοπωνύμιο (με γεωκωδικοποίηση στον περιηγητή)."
+
+#: includes/class-admin-hooks.php:102
+msgctxt "block field label; map coordinate"
+msgid "Latitude"
+msgstr "Γεωγραφικό πλάτος"
+
+#: includes/class-admin-hooks.php:103
+msgctxt "block field label; map coordinate"
+msgid "Longitude"
+msgstr "Γεωγραφικό μήκος"
+
+#: includes/class-admin-hooks.php:104
+msgctxt "block field label"
+msgid "Google Place ID"
+msgstr "Αναγνωριστικό Google Place"
+
+#: includes/class-admin-hooks.php:105
+msgctxt "block field label; map zoom level"
+msgid "Zoom"
+msgstr "Μεγέθυνση"
+
+#: includes/class-admin-hooks.php:106
+msgctxt "block field label; road map, satellite and so on"
+msgid "Map type"
+msgstr "Τύπος χάρτη"
+
+#: includes/class-admin-hooks.php:107
+msgctxt "block field label; height of the map"
+msgid "Height"
+msgstr "Ύψος"
+
+#: includes/class-admin-hooks.php:108
+msgid "For example 400px or 60vh."
+msgstr "Για παράδειγμα, 400px ή 60vh."
+
+#: includes/class-admin-hooks.php:109
+msgctxt "block field label; identifier for developers"
+msgid "Map name"
+msgstr "Όνομα χάρτη"
+
+#: includes/class-admin-hooks.php:110
+msgid "Used by PHP filters to add more markers in code."
+msgstr "Χρησιμοποιείται από τα φίλτρα της PHP για την προσθήκη επιπλέον δεικτών στον κώδικα."
+
+#: includes/class-admin-hooks.php:111
+msgctxt "block toggle label; show the map pin"
+msgid "Show marker"
+msgstr "Εμφάνιση δείκτη"
+
+#: includes/class-admin-hooks.php:112
+msgctxt "block field label; heading of the map pin popup"
+msgid "Marker title"
+msgstr "Τίτλος δείκτη"
+
+#: includes/class-admin-hooks.php:113
+msgctxt "block field label; body of the map pin popup"
+msgid "Marker text"
+msgstr "Κείμενο δείκτη"
+
+#. translators: %s is the plugin name, Easy G Maps
+#: includes/class-admin-hooks.php:116
+#, php-format
+msgid "Add your Google Maps API key in Settings → %s to see a preview."
+msgstr "Προσθέστε το κλειδί API του Google Maps στις Ρυθμίσεις → %s για να δείτε μια προεπισκόπηση."
+
+#: includes/class-admin-hooks.php:119
+msgid "Enter an address, coordinates, or a Place ID to display a map."
+msgstr "Εισάγετε μια διεύθυνση, συντεταγμένες ή ένα αναγνωριστικό τοποθεσίας για να εμφανιστεί ένας χάρτης."
+
+#: includes/class-admin-hooks.php:134
+msgctxt "Google map type"
+msgid "Road map"
+msgstr "Οδικός χάρτης"
+
+#: includes/class-admin-hooks.php:135
+msgctxt "Google map type"
+msgid "Satellite"
+msgstr "Δορυφορικός"
+
+#: includes/class-admin-hooks.php:136
+msgctxt "Google map type; satellite with road names"
+msgid "Hybrid"
+msgstr "Υβριδικός"
+
+#: includes/class-admin-hooks.php:137
+msgctxt "Google map type; physical relief"
+msgid "Terrain"
+msgstr "Έδαφος"
+
 #: includes/class-frontend.php:49
 msgid "This map could not be displayed."
 msgstr "Δεν ήταν δυνατή η εμφάνιση αυτού του χάρτη."
+
+#: includes/class-map-markup.php:198
+msgid "A map needs a location: an address, a place_id, or both lat and lng."
+msgstr "Ένας χάρτης χρειάζεται μια τοποθεσία: μια διεύθυνση, ένα place_id ή και τα δύο, lat και lng."
+
+#: includes/class-map-markup.php:202
+msgid "lat and lng must be given together."
+msgstr "Τα γεωγραφικά πλάτη και μήκη πρέπει να αναφέρονται μαζί."
+
+#. translators: %s is a map attribute name, such as marker_text
+#: includes/class-map-markup.php:212
+#, php-format
+msgid "%s must not contain line breaks, control characters, < or >."
+msgstr "Το %s δεν πρέπει να περιέχει αλλαγές γραμμής, χαρακτήρες ελέγχου, < ή >."
+
+#. translators: %s is a map attribute name, such as marker_text
+#: includes/class-map-markup.php:215
+#, php-format
+msgid "%s must not contain double quotes or square brackets in a shortcode."
+msgstr "Το %s δεν πρέπει να περιέχει διπλά εισαγωγικά ή αγκύλες μέσα σε έναν σύντομο κωδικό."
+
+#. translators: %s is a map attribute name, such as width
+#: includes/class-map-markup.php:225
+#, php-format
+msgid "The block has no %s attribute; use the shortcode format, or leave it out."
+msgstr "Το μπλοκ δεν διαθέτει το χαρακτηριστικό %s· χρησιμοποιήστε τη μορφή σύντομου κώδικα ή παραλείψτε το."
 
 #. translators: %s is the plugin name, Easy G Maps
 #: includes/class-settings.php:223
@@ -174,103 +514,3 @@ msgstr "Επικολλήστε το παραπάνω κλειδί, αποθηκ�
 #: views/settings-page.php:92
 msgid "Open Google Cloud Console credentials"
 msgstr "Διαπιστευτήρια πρόσβασης στην Κονσόλα Google Cloud"
-
-#: assets/admin/block.js:28
-msgid "Easy G Map"
-msgstr "Εύκολος χάρτης G"
-
-#: assets/admin/block.js:29
-msgid "Embed a Google Map by address, coordinates, or Place ID."
-msgstr "Ενσωμάτωση χάρτη Google με βάση τη διεύθυνση, τις συντεταγμένες ή το αναγνωριστικό τοποθεσίας."
-
-#: assets/admin/block.js:61
-msgid "Location"
-msgstr "Τοποθεσία"
-
-#: assets/admin/block.js:63
-msgid "Address"
-msgstr "Διεύθυνση"
-
-#: assets/admin/block.js:66
-msgid "A street address or place name (geocoded in the browser)."
-msgstr "Μια διεύθυνση ή ένα τοπωνύμιο (με γεωκωδικοποίηση στον περιηγητή)."
-
-#: assets/admin/block.js:68
-msgid "Latitude"
-msgstr "Γεωγραφικό πλάτος"
-
-#: assets/admin/block.js:69
-msgid "Longitude"
-msgstr "Γεωγραφικό μήκος"
-
-#: assets/admin/block.js:70
-msgid "Google Place ID"
-msgstr "Αναγνωριστικό τοποθεσίας Google"
-
-#: assets/admin/block.js:74
-msgid "Map"
-msgstr "Χάρτης"
-
-#: assets/admin/block.js:75
-msgid "Zoom"
-msgstr "Μεγέθυνση"
-
-#: assets/admin/block.js:77
-msgid "Map type"
-msgstr "Τύπος χάρτη"
-
-#: assets/admin/block.js:80
-msgid "Road map"
-msgstr "Οδικός χάρτης"
-
-#: assets/admin/block.js:81
-msgid "Satellite"
-msgstr "Δορυφόρος"
-
-#: assets/admin/block.js:82
-msgid "Hybrid"
-msgstr "Υβριδικό"
-
-#: assets/admin/block.js:83
-msgid "Terrain"
-msgstr "Οικόπεδο"
-
-#: assets/admin/block.js:88
-msgid "Height"
-msgstr "Ύψος"
-
-#: assets/admin/block.js:91
-msgid "e.g. 400px or 60vh."
-msgstr "π.χ. 400px ή 60vh."
-
-#: assets/admin/block.js:94
-msgid "Map name"
-msgstr "Όνομα χάρτη"
-
-#: assets/admin/block.js:97
-msgid "Used by PHP filters to add more markers in code."
-msgstr "Χρησιμοποιείται από τα φίλτρα της PHP για την προσθήκη επιπλέον δεικτών στον κώδικα."
-
-#: assets/admin/block.js:102
-msgid "Marker"
-msgstr "Επιλογή"
-
-#: assets/admin/block.js:103
-msgid "Show marker"
-msgstr "Εμφάνιση δείκτη"
-
-#: assets/admin/block.js:104
-msgid "Marker title"
-msgstr "Τίτλος δείκτη"
-
-#: assets/admin/block.js:105
-msgid "Marker text"
-msgstr "Επιλογή κειμένου"
-
-#: assets/admin/block.js:116
-msgid "Add your Google Maps API key in Settings → Easy G Maps to see a preview."
-msgstr "Προσθέστε το κλειδί API του Google Maps στις «Ρυθμίσεις» → «Easy G Maps» για να δείτε μια προεπισκόπηση."
-
-#: assets/admin/block.js:122
-msgid "Enter an address, coordinates, or a Place ID to display a map."
-msgstr "Εισάγετε μια διεύθυνση, συντεταγμένες ή ένα αναγνωριστικό τοποθεσίας για να εμφανιστεί ένας χάρτης."

@@ -3,7 +3,7 @@
  * Plugin Name:       Easy G Maps
  * Plugin URI:        https://headwall-hosting.com/plugins/easy-g-maps/
  * Description:       Easily add Google Maps to your content with a shortcode or a block. One settings page, one API key.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.9
  * Requires PHP:      8.2
  * Author:            Paul Faulkner
@@ -19,7 +19,7 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
-define( 'EGM_VERSION', '2.0.0' );
+define( 'EGM_VERSION', '2.1.0' );
 define( 'EGM_FILE', __FILE__ );
 define( 'EGM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EGM_URL', plugin_dir_url( __FILE__ ) );

@@ -1,43 +1,241 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_FR\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-08T10:49:38+00:00\n"
+"POT-Creation-Date: 2026-12-01T15:55:09+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Easy G Maps 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/easy-g-maps\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T15:55:09+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Language: fr_FR\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: easy-g-maps\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:3
 msgid "Easy G Maps"
 msgstr "Easy G Maps"
 
 #. Plugin URI of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:4
 msgid "https://headwall-hosting.com/plugins/easy-g-maps/"
 msgstr "https://headwall-hosting.com/plugins/easy-g-maps/"
 
 #. Description of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:5
 msgid "Easily add Google Maps to your content with a shortcode or a block. One settings page, one API key."
 msgstr "Ajoutez facilement Google Maps à votre contenu à l'aide d'un shortcode ou d'un bloc. Une seule page de paramètres, une seule clé API."
 
 #. Author of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:9
 msgid "Paul Faulkner"
 msgstr "Paul Faulkner"
 
 #. Author URI of the plugin
-#: easy-g-maps.php
+#: easy-g-maps.php:10
 msgid "https://headwall-hosting.com/a-web-guys-blog/"
 msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#: includes/class-abilities.php:34
+msgid "Find, add, change and remove Google Maps in posts and pages."
+msgstr "Rechercher, ajouter, modifier et supprimer des cartes Google Maps dans les articles et les pages."
+
+#: includes/class-abilities.php:48
+msgid "The ID of the post, page or other content holding the maps."
+msgstr "L'identifiant de l'article, de la page ou de tout autre contenu contenant les cartes."
+
+#: includes/class-abilities.php:53
+msgid "The map's index in the content, from easy-g-maps/list-maps: 0 is the first map."
+msgstr "L'index de la carte dans le sommaire, issu de easy-g-maps/list-maps : 0 correspond à la première carte."
+
+#: includes/class-abilities.php:58
+msgid "Return the result without saving the post."
+msgstr "Afficher le résultat sans enregistrer la publication."
+
+#: includes/class-abilities.php:63
+msgid "Get the Google Maps configuration"
+msgstr "Récupérer la configuration de Google Maps"
+
+#: includes/class-abilities.php:64
+msgid "Returns whether a Google Maps API key is saved (maps show nothing without one), the default and allowed map attribute values, the attributes the block lacks, and the post types maps can be placed in. Call this first."
+msgstr "Indique si une clé API Google Maps est enregistrée (sans celle-ci, les cartes ne s'affichent pas), les valeurs par défaut et autorisées des attributs de carte, les attributs manquants dans le bloc, ainsi que les types de publications dans lesquels les cartes peuvent être intégrées. Appelez cette fonction en premier."
+
+#: includes/class-abilities.php:73
+msgid "Find content with Google Maps"
+msgstr "Rechercher du contenu avec Google Maps"
+
+#: includes/class-abilities.php:74
+msgid "Lists the posts, pages and other content whose content holds an Easy G Maps block or [egm_map] shortcode, with how many maps each holds. Only content the current user can edit is listed. Maps placed in Elementor widgets, theme templates or widget areas are not found."
+msgstr "Répertorie les articles, les pages et les autres contenus dont le contenu comporte un bloc Easy G Maps ou un shortcode [egm_map], en indiquant le nombre de cartes que chacun contient. Seuls les contenus que l'utilisateur actuel est autorisé à modifier sont répertoriés. Les cartes placées dans des widgets Elementor, des modèles de thème ou des zones de widgets ne sont pas prises en compte."
+
+#: includes/class-abilities.php:81
+msgid "Only content of this post type."
+msgstr "Uniquement le contenu de ce type de publication."
+
+#: includes/class-abilities.php:105
+msgid "List the Google Maps in a post"
+msgstr "Insérer une carte Google Maps dans un article"
+
+#: includes/class-abilities.php:106
+msgid "Lists every Easy G Maps block and [egm_map] shortcode in one post's content, in order, with its index, format, attributes and markup. Use the index with easy-g-maps/update-map and easy-g-maps/remove-map."
+msgstr "Répertorie tous les blocs Easy G Maps et tous les shortcodes [egm_map] présents dans le contenu d'un article, par ordre d'apparition, avec leur index, leur format, leurs attributs et leur balisage. Utilisez cet index avec les pages easy-g-maps/update-map et easy-g-maps/remove-map."
+
+#: includes/class-abilities.php:122
+msgid "Whether the content is written in blocks; when false it is classic-editor content."
+msgstr "Indique si le contenu est rédigé sous forme de blocs ; si la valeur est « false », il s'agit d'un contenu créé avec l'éditeur classique."
+
+#: includes/class-abilities.php:136
+msgid "Build Google Map markup"
+msgstr "Créer un balisage Google Maps"
+
+#: includes/class-abilities.php:137
+msgid "Returns the [egm_map] shortcode or block markup for a set of map attributes, without saving anything. Use it to place a map somewhere the other abilities can't reach, such as an Elementor shortcode widget or a text widget."
+msgstr "Renvoie le shortcode [egm_map] ou le code de bloc correspondant à un ensemble d'attributs de carte, sans rien enregistrer. Utilisez-le pour placer une carte à un endroit inaccessible aux autres fonctionnalités, comme un widget de shortcode Elementor ou un widget de texte."
+
+#: includes/class-abilities.php:164
+msgid "Add a Google Map to a post"
+msgstr "Ajouter une carte Google Maps à un article"
+
+#: includes/class-abilities.php:165
+msgid "Adds a map to the start or end of a post's content and saves the post, which keeps a revision of the previous content. The format defaults to a block in block-editor content and a shortcode in classic-editor content."
+msgstr "Ajoute une carte au début ou à la fin du contenu d'un article, puis enregistre celui-ci, ce qui permet de conserver une révision du contenu précédent. Par défaut, le format est un bloc dans l'éditeur de blocs et un shortcode dans l'éditeur classique."
+
+#: includes/class-abilities.php:193
+msgid "Change a Google Map in a post"
+msgstr "Modifier une carte Google Maps dans un article"
+
+#: includes/class-abilities.php:194
+msgid "Changes the attributes of one map in a post and saves the post, which keeps a revision of the previous content. Attributes given are merged into the map's own; an attribute set to null is removed, so it takes its default. Give format to convert a shortcode to a block or back."
+msgstr "Modifie les attributs d'une carte dans un article et enregistre celui-ci, ce qui permet de conserver une révision du contenu précédent. Les attributs fournis sont fusionnés avec ceux de la carte ; un attribut défini sur « null » est supprimé et prend alors sa valeur par défaut. Spécifie le format permettant de convertir un shortcode en bloc ou inversement."
+
+#: includes/class-abilities.php:204
+msgid "Replace all the map's attributes with those given, instead of merging."
+msgstr "Remplacez tous les attributs de la carte par ceux indiqués, au lieu de les fusionner."
+
+#: includes/class-abilities.php:209
+msgid "Convert the map to this format. A shortcode can become a block only when it stands alone: in its own Shortcode block, or on its own line in classic-editor content."
+msgstr "Convertissez la carte dans ce format. Un shortcode ne peut devenir un bloc que s'il est isolé : soit dans son propre bloc « Shortcode », soit sur une ligne distincte dans le contenu de l'éditeur classique."
+
+#: includes/class-abilities.php:223
+msgid "Remove a Google Map from a post"
+msgstr "Supprimer une carte Google Maps d'un article"
+
+#: includes/class-abilities.php:224
+msgid "Removes one map from a post and saves the post, which keeps a revision of the previous content. A shortcode in its own Shortcode block is removed with the block. The maps after it move up one index."
+msgstr "Supprime une carte d'un article et enregistre celui-ci, ce qui permet de conserver une révision du contenu précédent. Un shortcode situé dans son propre bloc « Shortcode » est supprimé en même temps que le bloc. Les cartes qui le suivent remontent d'une place dans l'ordre d'affichage."
+
+#. translators: %s is the plugin name, Easy G Maps
+#: includes/class-abilities.php:265
+#, php-format
+msgid "You are not allowed to use %s."
+msgstr "Vous n'êtes pas autorisé à utiliser %s."
+
+#: includes/class-abilities.php:271
+msgid "You are not allowed to edit this post."
+msgstr "Vous n'êtes pas autorisé(e) à modifier ce message."
+
+#. translators: %d is the most posts one search may cover
+#: includes/class-abilities.php:356
+#, php-format
+msgid "More than %d posts hold maps. Narrow the search with post_type."
+msgstr "Plus de %d publications contiennent des cartes. Affinez la recherche à l'aide du paramètre post_type."
+
+#: includes/class-abilities.php:538
+msgid "This shortcode sits inside other content, such as a paragraph, so it can't become a block. Remove it and add a block map instead."
+msgstr "Ce shortcode est intégré à un autre contenu, tel qu'un paragraphe, et ne peut donc pas devenir un bloc. Supprimez-le et ajoutez à la place une carte sous forme de bloc."
+
+#: includes/class-abilities.php:602
+msgid "The post could not be saved."
+msgstr "L'article n'a pas pu être enregistré."
+
+#: includes/class-abilities.php:641
+msgid "No post has that ID."
+msgstr "Aucun message ne porte cet identifiant."
+
+#. translators: %s is a post type slug, such as attachment
+#: includes/class-abilities.php:646
+#, php-format
+msgid "Maps can't be placed in content of type %s."
+msgstr "Les cartes ne peuvent pas être placées dans du contenu de type %s."
+
+#: includes/class-abilities.php:650
+msgid "That post is in the trash."
+msgstr "Ce message est dans la corbeille."
+
+#. translators: %d is how many maps the post holds
+#: includes/class-abilities.php:676
+#, php-format
+msgid "No map has that index. The post holds %d map."
+msgid_plural "No map has that index. The post holds %d maps."
+msgstr[0] "Aucune carte ne porte cet index. Le message contient %d carte."
+msgstr[1] "Aucune carte ne porte cet index. Le message contient %d cartes."
+
+#: includes/class-abilities.php:910
+msgid "Map attributes, named as in the [egm_map] shortcode. A map needs an address, a place_id, or lat and lng. Leave an attribute out, or set it to null, for its default."
+msgstr "Attributs de la carte, nommés comme dans le shortcode [egm_map]. Une carte doit comporter une adresse, un place_id ou des coordonnées lat et lng. Pour utiliser la valeur par défaut d'un attribut, omettez-le ou définissez-le sur null."
+
+#: includes/class-abilities.php:916
+msgid "A name developers' PHP code can use to add markers to this map. Letters, digits, hyphens and underscores."
+msgstr "Nom que le code PHP des développeurs peut utiliser pour ajouter des marqueurs sur cette carte. Lettres, chiffres, tirets et traits de soulignement."
+
+#: includes/class-abilities.php:918
+msgid "A street address or place name, geocoded in the visitor's browser."
+msgstr "Une adresse postale ou un nom de lieu, géocodé dans le navigateur du visiteur."
+
+#: includes/class-abilities.php:933
+msgid "A Google Place ID."
+msgstr "Un identifiant Google Place."
+
+#: includes/class-abilities.php:943
+msgid "A CSS length, such as 400px or 60vh. A bare number is pixels."
+msgstr "Une unité de longueur CSS, telle que 400px ou 60vh. Un nombre seul correspond à des pixels."
+
+#: includes/class-abilities.php:948
+msgid "A CSS length, such as 100% or 600px. Shortcode only."
+msgstr "Une valeur de longueur CSS, telle que 100 % ou 600 px. Code court uniquement."
+
+#: includes/class-abilities.php:956
+msgid "Whether to show a marker at the location."
+msgstr "Afficher ou non un repère à cet emplacement."
+
+#: includes/class-abilities.php:958
+msgid "Heading of the marker's popup, also shown on hover."
+msgstr "Titre de la fenêtre contextuelle du marqueur, également affiché au survol."
+
+#: includes/class-abilities.php:959
+msgid "Body text of the marker's popup. Plain text."
+msgstr "Corps du texte de la fenêtre contextuelle du marqueur. Texte brut."
+
+#: includes/class-abilities.php:963
+msgid "A colour, such as #d33 or red. Shortcode only, and not yet drawn on the map."
+msgstr "Une couleur, telle que #d33 ou « rouge ». Il s'agit uniquement d'un code court, qui n'apparaît pas encore sur la carte."
+
+#: includes/class-abilities.php:988
+msgid "The attributes set in the markup, named as in the shortcode. Those left out take their defaults."
+msgstr "Les attributs définis dans le balisage, dont les noms correspondent à ceux du shortcode. Ceux qui ne sont pas spécifiés prennent leurs valeurs par défaut."
+
+#: includes/class-abilities.php:1009
+msgid "Whether the content changed. When false, nothing was saved."
+msgstr "Si le contenu a été modifié. Si la valeur est « false », rien n'a été enregistré."
+
+#: includes/class-abilities.php:1015
+msgid "How many maps the post holds afterwards."
+msgstr "Combien de cartes le pot contient-il ensuite ?"
+
+#: includes/class-abilities.php:1019
+msgid "The newest revision after saving, or null if nothing was saved or revisions are off."
+msgstr "La dernière révision après l'enregistrement, ou null si rien n'a été enregistré ou si les révisions sont désactivées."
+
+#: includes/class-abilities.php:1037
+msgid "How many posts matched, before limit and offset."
+msgstr "Nombre de messages correspondants, avant application de la limite et du décalage."
+
+#: includes/class-abilities.php:1076
+msgid "Whether a Google Maps API key is saved. Without one, maps render as empty boxes; an administrator adds it at settings_url."
+msgstr "Si une clé API Google Maps est enregistrée. Sans celle-ci, les cartes s'affichent sous forme de cases vides ; un administrateur peut l'ajouter à l'adresse settings_url."
 
 #: includes/class-admin-hooks.php:49
 msgid "Enter an API key first, then click Test key."
@@ -99,9 +297,151 @@ msgstr "Remarque : Google Maps a déjà été chargé sur cette page avec une cl
 msgid "Timed out waiting for Google Maps. Check the key, its referrer restrictions, and your network."
 msgstr "Délai d'attente dépassé pour Google Maps. Vérifiez la clé, ses restrictions de référent et votre réseau."
 
+#: includes/class-admin-hooks.php:96
+msgid "Embed a Google Map by address, coordinates, or Place ID."
+msgstr "Intégrez une carte Google Maps à partir d'une adresse, de coordonnées ou d'un identifiant de lieu."
+
+#: includes/class-admin-hooks.php:97
+msgctxt "block sidebar panel; where the map points"
+msgid "Location"
+msgstr "Localisation"
+
+#: includes/class-admin-hooks.php:98
+msgctxt "block sidebar panel; map display options"
+msgid "Map"
+msgstr "Carte"
+
+#: includes/class-admin-hooks.php:99
+msgctxt "block sidebar panel; the map pin"
+msgid "Marker"
+msgstr "Marqueur"
+
+#: includes/class-admin-hooks.php:100
+msgctxt "block field label; postal address"
+msgid "Address"
+msgstr "Adresse"
+
+#: includes/class-admin-hooks.php:101
+msgid "A street address or place name (geocoded in the browser)."
+msgstr "Une adresse postale ou un nom de lieu (géocodé dans le navigateur)."
+
+#: includes/class-admin-hooks.php:102
+msgctxt "block field label; map coordinate"
+msgid "Latitude"
+msgstr "Latitude"
+
+#: includes/class-admin-hooks.php:103
+msgctxt "block field label; map coordinate"
+msgid "Longitude"
+msgstr "Longitude"
+
+#: includes/class-admin-hooks.php:104
+msgctxt "block field label"
+msgid "Google Place ID"
+msgstr "Identifiant Google Place"
+
+#: includes/class-admin-hooks.php:105
+msgctxt "block field label; map zoom level"
+msgid "Zoom"
+msgstr "Zoom"
+
+#: includes/class-admin-hooks.php:106
+msgctxt "block field label; road map, satellite and so on"
+msgid "Map type"
+msgstr "Type de carte"
+
+#: includes/class-admin-hooks.php:107
+msgctxt "block field label; height of the map"
+msgid "Height"
+msgstr "Hauteur"
+
+#: includes/class-admin-hooks.php:108
+msgid "For example 400px or 60vh."
+msgstr "Par exemple, 400 px ou 60 vh."
+
+#: includes/class-admin-hooks.php:109
+msgctxt "block field label; identifier for developers"
+msgid "Map name"
+msgstr "Nom de la carte"
+
+#: includes/class-admin-hooks.php:110
+msgid "Used by PHP filters to add more markers in code."
+msgstr "Utilisé par les filtres PHP pour ajouter davantage de marqueurs dans le code."
+
+#: includes/class-admin-hooks.php:111
+msgctxt "block toggle label; show the map pin"
+msgid "Show marker"
+msgstr "Afficher le marqueur"
+
+#: includes/class-admin-hooks.php:112
+msgctxt "block field label; heading of the map pin popup"
+msgid "Marker title"
+msgstr "Titre du marqueur"
+
+#: includes/class-admin-hooks.php:113
+msgctxt "block field label; body of the map pin popup"
+msgid "Marker text"
+msgstr "Texte du marqueur"
+
+#. translators: %s is the plugin name, Easy G Maps
+#: includes/class-admin-hooks.php:116
+#, php-format
+msgid "Add your Google Maps API key in Settings → %s to see a preview."
+msgstr "Ajoutez votre clé API Google Maps dans Paramètres → %s pour voir un aperçu."
+
+#: includes/class-admin-hooks.php:119
+msgid "Enter an address, coordinates, or a Place ID to display a map."
+msgstr "Saisissez une adresse, des coordonnées ou un identifiant de lieu pour afficher une carte."
+
+#: includes/class-admin-hooks.php:134
+msgctxt "Google map type"
+msgid "Road map"
+msgstr "Carte routière"
+
+#: includes/class-admin-hooks.php:135
+msgctxt "Google map type"
+msgid "Satellite"
+msgstr "Satellite"
+
+#: includes/class-admin-hooks.php:136
+msgctxt "Google map type; satellite with road names"
+msgid "Hybrid"
+msgstr "Hybride"
+
+#: includes/class-admin-hooks.php:137
+msgctxt "Google map type; physical relief"
+msgid "Terrain"
+msgstr "Terrain"
+
 #: includes/class-frontend.php:49
 msgid "This map could not be displayed."
 msgstr "Cette carte n'a pas pu s'afficher."
+
+#: includes/class-map-markup.php:198
+msgid "A map needs a location: an address, a place_id, or both lat and lng."
+msgstr "Une carte doit comporter une localisation : une adresse, un place_id, ou à la fois une latitude et une longitude."
+
+#: includes/class-map-markup.php:202
+msgid "lat and lng must be given together."
+msgstr "Les coordonnées de latitude et de longitude doivent être fournies ensemble."
+
+#. translators: %s is a map attribute name, such as marker_text
+#: includes/class-map-markup.php:212
+#, php-format
+msgid "%s must not contain line breaks, control characters, < or >."
+msgstr "%s ne doit pas contenir de sauts de ligne, de caractères de contrôle, ni de < ou >."
+
+#. translators: %s is a map attribute name, such as marker_text
+#: includes/class-map-markup.php:215
+#, php-format
+msgid "%s must not contain double quotes or square brackets in a shortcode."
+msgstr "%s ne doit pas contenir de guillemets doubles ni de crochets dans un shortcode."
+
+#. translators: %s is a map attribute name, such as width
+#: includes/class-map-markup.php:225
+#, php-format
+msgid "The block has no %s attribute; use the shortcode format, or leave it out."
+msgstr "Le bloc ne possède pas d'attribut %s ; utilisez le format de shortcode ou omettez-le."
 
 #. translators: %s is the plugin name, Easy G Maps
 #: includes/class-settings.php:223
@@ -174,103 +514,3 @@ msgstr "Collez la clé ci-dessus, enregistrez, puis utilisez le bouton « Tester
 #: views/settings-page.php:92
 msgid "Open Google Cloud Console credentials"
 msgstr "Ouvrir les identifiants de connexion à la console Google Cloud"
-
-#: assets/admin/block.js:28
-msgid "Easy G Map"
-msgstr "Easy G Map"
-
-#: assets/admin/block.js:29
-msgid "Embed a Google Map by address, coordinates, or Place ID."
-msgstr "Intégrez une carte Google Maps à partir d'une adresse, de coordonnées ou d'un identifiant de lieu."
-
-#: assets/admin/block.js:61
-msgid "Location"
-msgstr "Lieu"
-
-#: assets/admin/block.js:63
-msgid "Address"
-msgstr "Adresse"
-
-#: assets/admin/block.js:66
-msgid "A street address or place name (geocoded in the browser)."
-msgstr "Une adresse postale ou un nom de lieu (géocodé dans le navigateur)."
-
-#: assets/admin/block.js:68
-msgid "Latitude"
-msgstr "Latitude"
-
-#: assets/admin/block.js:69
-msgid "Longitude"
-msgstr "Longitude"
-
-#: assets/admin/block.js:70
-msgid "Google Place ID"
-msgstr "Identifiant Google Place"
-
-#: assets/admin/block.js:74
-msgid "Map"
-msgstr "Carte"
-
-#: assets/admin/block.js:75
-msgid "Zoom"
-msgstr "Zoom"
-
-#: assets/admin/block.js:77
-msgid "Map type"
-msgstr "Type de carte"
-
-#: assets/admin/block.js:80
-msgid "Road map"
-msgstr "Feuille de route"
-
-#: assets/admin/block.js:81
-msgid "Satellite"
-msgstr "Satellite"
-
-#: assets/admin/block.js:82
-msgid "Hybrid"
-msgstr "Hybride"
-
-#: assets/admin/block.js:83
-msgid "Terrain"
-msgstr "Terrain"
-
-#: assets/admin/block.js:88
-msgid "Height"
-msgstr "Hauteur"
-
-#: assets/admin/block.js:91
-msgid "e.g. 400px or 60vh."
-msgstr "par exemple, 400 px ou 60 vh."
-
-#: assets/admin/block.js:94
-msgid "Map name"
-msgstr "Nom de la carte"
-
-#: assets/admin/block.js:97
-msgid "Used by PHP filters to add more markers in code."
-msgstr "Utilisé par les filtres PHP pour ajouter davantage de marqueurs dans le code."
-
-#: assets/admin/block.js:102
-msgid "Marker"
-msgstr "Marquer"
-
-#: assets/admin/block.js:103
-msgid "Show marker"
-msgstr "Afficher le repère"
-
-#: assets/admin/block.js:104
-msgid "Marker title"
-msgstr "Titre du marqueur"
-
-#: assets/admin/block.js:105
-msgid "Marker text"
-msgstr "Sélectionner le texte"
-
-#: assets/admin/block.js:116
-msgid "Add your Google Maps API key in Settings → Easy G Maps to see a preview."
-msgstr "Ajoutez votre clé API Google Maps dans Paramètres → Easy G Maps pour voir un aperçu."
-
-#: assets/admin/block.js:122
-msgid "Enter an address, coordinates, or a Place ID to display a map."
-msgstr "Saisissez une adresse, des coordonnées ou un identifiant de lieu pour afficher une carte."
