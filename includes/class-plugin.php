@@ -65,6 +65,20 @@ class Plugin {
 	private ?Block $block = null;
 
 	/**
+	 * Map markup in post content; created on first use.
+	 *
+	 * @var ?Map_Markup
+	 */
+	private ?Map_Markup $map_markup = null;
+
+	/**
+	 * Abilities API registration and callbacks; created on first use.
+	 *
+	 * @var ?Abilities
+	 */
+	private ?Abilities $abilities = null;
+
+	/**
 	 * Get the single instance of the class.
 	 *
 	 * @return Plugin
@@ -101,6 +115,10 @@ class Plugin {
 
 		// Front end: map assets are registered here and enqueued only when a map renders.
 		add_action( 'wp_enqueue_scripts', array( $this->get_frontend(), 'register_assets' ) );
+
+		// Abilities API: map editing for AI agents.
+		add_action( 'wp_abilities_api_categories_init', array( $this->get_abilities(), 'register_category' ) );
+		add_action( 'wp_abilities_api_init', array( $this->get_abilities(), 'register_abilities' ) );
 
 		// Must-use installs never fire the activation hook.
 		add_action( 'admin_init', array( $this, 'check_first_run' ), 1 );
@@ -209,5 +227,31 @@ class Plugin {
 		}
 
 		return $this->block;
+	}
+
+	/**
+	 * Get the map markup reader and writer, creating it on first use.
+	 *
+	 * @return Map_Markup
+	 */
+	public function get_map_markup(): Map_Markup {
+		if ( is_null( $this->map_markup ) ) {
+			$this->map_markup = new Map_Markup();
+		}
+
+		return $this->map_markup;
+	}
+
+	/**
+	 * Get the Abilities API handler, creating it on first use.
+	 *
+	 * @return Abilities
+	 */
+	public function get_abilities(): Abilities {
+		if ( is_null( $this->abilities ) ) {
+			$this->abilities = new Abilities();
+		}
+
+		return $this->abilities;
 	}
 }

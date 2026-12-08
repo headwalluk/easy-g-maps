@@ -34,6 +34,8 @@ require_once EGM_PATH . 'includes/class-renderer.php';
 require_once EGM_PATH . 'includes/class-frontend.php';
 require_once EGM_PATH . 'includes/class-shortcode.php';
 require_once EGM_PATH . 'includes/class-block.php';
+require_once EGM_PATH . 'includes/class-map-markup.php';
+require_once EGM_PATH . 'includes/class-abilities.php';
 require_once EGM_PATH . 'includes/class-plugin.php';
 
 // GitHub auto-updates (admin, cron and WP-CLI only — no need to load on front-end requests).

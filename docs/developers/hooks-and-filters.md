@@ -1,6 +1,6 @@
 # Hooks and filters
 
-Easy G Maps exposes three PHP filters and a theme-overridable template. The shortcode and the block both funnel through one renderer, so anything you change here applies to both.
+Easy G Maps exposes four PHP filters and a theme-overridable template. The shortcode and the block both funnel through one renderer, so anything you change here applies to both.
 
 ## `easy_g_maps_markers`
 
@@ -120,6 +120,24 @@ apply_filters( 'easy_g_maps_updater_enabled', bool $enabled )
 ```
 
 Defaults to `true`. This only governs the update check; it doesn't affect maps. Returning `false` also withdraws an update that was already being offered.
+
+## `easy_g_maps_abilities_capability`
+
+The capability a user needs to run the [abilities](abilities.md) that let AI agents edit maps. Default `edit_posts`. Whatever it returns, a write to a post also needs `edit_post` on that post.
+
+```php
+apply_filters( 'easy_g_maps_abilities_capability', string $capability )
+```
+
+A value that isn't a non-empty string is ignored, and the default applies.
+
+### Example: editors and administrators only
+
+```php
+add_filter( 'easy_g_maps_abilities_capability', function () {
+	return 'edit_others_posts';
+} );
+```
 
 ## Overriding the container template
 

@@ -22,10 +22,12 @@ It is for site owners who want a map on a page without a heavyweight maps plugin
 - [Shortcode reference](docs/shortcode.md): `[egm_map]` and every attribute
 - [Block guide](docs/block.md): the Easy G Map block and its sidebar controls
 - [Troubleshooting](docs/troubleshooting.md): blank maps, key-test failures and quota errors
+- [AI agents](docs/ai-agents.md): letting an AI agent find, add, change and remove maps over REST or MCP
 
 ### Developers
 
 - [Hooks and filters](docs/developers/hooks-and-filters.md): adding markers in code, the map-config filter, switching off updates and the template override
+- [Abilities API](docs/developers/abilities.md): every ability, with its input and output fields
 - [Changelog](CHANGELOG.md): every release, with breaking changes stated at the top of their entry
 
 ## Licence

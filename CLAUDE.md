@@ -28,13 +28,17 @@ expected to be HTTP-referrer-restricted in Google Cloud Console, and a button to
 
 - **`Plugin`**: singleton; wires every hook in `run()`; lazy getters for the rest
   (`get_settings()`, `get_renderer()`, `get_frontend()`, `get_admin_hooks()`, `get_shortcode()`,
-  `get_block()`); `check_first_run()` writes defaults for must-use installs
+  `get_block()`, `get_map_markup()`, `get_abilities()`); `check_first_run()` writes defaults for
+  must-use installs
 - **`Settings`**: rules table, typed reads, settings page (`views/settings-page.php`), saved
   through the Settings API under `SETTINGS_GROUP`
 - **`Admin_Hooks`**: settings-page and block-editor assets
 - **`Renderer`**: the one map renderer (below)
 - **`Frontend`**: registers the public assets; enqueues them and the Google loader on demand
 - **`Shortcode`**, **`Block`**: map their attributes onto `Renderer::render()`
+- **`Map_Markup`**: finds maps (blocks and shortcodes) in post content with their byte offsets,
+  builds block and shortcode markup, and checks attributes against a format
+- **`Abilities`**: the Abilities API (below)
 - **`Github_Updater`**: the shared updater, loaded from the main file on admin, cron and WP-CLI
 
 ### One renderer, two entry points
@@ -68,6 +72,19 @@ referrer, so Google answers `REQUEST_DENIED`. `assets/admin/admin.js` therefore 
 JS API in the browser (catching `gm_authFailure`), then probes Geocoding and Places. Don't turn
 this into a server-side AJAX call.
 
+### Abilities API
+
+Seven `easy-g-maps/*` abilities (`docs/developers/abilities.md`), registered on
+`wp_abilities_api_init`, always on (no setting), shown in REST and marked public for the MCP
+Adapter. Attributes use the shortcode's snake_case names whatever the format. Maps
+are addressed by index in document order. Writes splice only the map's own markup (or its
+wrapping `core/shortcode` block) and save through `wp_update_post()`, so revisions and save
+filters apply and the rest of the content is untouched. Never re-serialise the whole post with
+`parse_blocks()`/`serialize_blocks()`: that rewrites other blocks' markup.
+
+High-impact: `Abilities::check_permission()` (capability, plus `edit_post` on the input's post)
+and `Abilities::save_and_report()`. Harness: `dev-notes/testing/test-abilities.php`.
+
 ## Data
 
 - Options: `egm_api_key`, `egm_delete_data_on_uninstall`, `egm_version`. All carry
@@ -78,7 +95,9 @@ this into a server-side AJAX call.
 ## Public contracts specific to this plugin
 
 - Shortcode `[egm_map]` and its attributes; block `easy-g-maps/map` and its attributes
-- Filters `easy_g_maps_markers`, `easy_g_maps_map_args`, `easy_g_maps_updater_enabled`
+- Filters `easy_g_maps_markers`, `easy_g_maps_map_args`, `easy_g_maps_updater_enabled`,
+  `easy_g_maps_abilities_capability`
+- Ability names and their input and output fields (`docs/developers/abilities.md`)
 - Theme template path `easy-g-maps/map.php`, which receives `$args['config']` and `$args['atts']`
 - The `data-egm-map` JSON shape, the `.egm-map` class and the global `egmInitMaps` callback
 - Handles `easy-g-maps`, `easy-g-maps-admin`, `easy-g-maps-block`, `easy-g-maps-google`
@@ -90,11 +109,13 @@ this into a server-side AJAX call.
 - `assets/admin/block.js` predates the current block editor and is due a rework: its
   `ServerSideRender` preview doesn't draw in the iframed editor. Its strings, defaults and map
   types come from PHP in `egmBlock` (`Admin_Hooks::enqueue_block_editor_assets()`)
+- The abilities reach `post_content` only, not Elementor data, widgets or templates
 
 ## Docs
 
 `docs/` is for site owners (`getting-started.md`, `google-api-key.md`, `shortcode.md`,
-`block.md`, `troubleshooting.md`) and developers (`developers/hooks-and-filters.md`). Keep them in
+`block.md`, `troubleshooting.md`, `ai-agents.md`) and developers
+(`developers/hooks-and-filters.md`, `developers/abilities.md`). Keep them in
 step with any change to attributes, filters or setup.
 
 <!-- wp-translate:begin v=1.2.0 hash=cfc193f77cfa24c750230d3f2a35b42e58516526d4ea6980414d667b2d862f91 -->

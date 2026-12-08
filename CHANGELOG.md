@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **AI agents can add and edit maps**, through the WordPress Abilities API over REST or MCP. Seven abilities: `easy-g-maps/get-configuration`, `find-maps`, `list-maps`, `build-map-markup`, `add-map`, `update-map` and `remove-map`. They work on post content, blocks and shortcodes alike, can convert a shortcode to a block and back, and save through the normal post save, so every change leaves a revision. A user needs `edit_posts` (filter: `easy_g_maps_abilities_capability`) and can only change posts they could edit. See `docs/ai-agents.md`.
+
 ### Changed
 
 - The block's labels are now translated. They were never loaded for translation before; they now come from PHP with context for translators, so wp-translate picks them up.

@@ -58,6 +58,18 @@ const DEFAULT_MAP_TYPE = 'roadmap';
 const MAP_TYPES        = array( 'roadmap', 'satellite', 'hybrid', 'terrain' );
 
 /**
+ * Map attributes the block has no attribute for; a map using one must be a shortcode.
+ */
+const BLOCK_UNSUPPORTED_ATTRIBUTES = array( 'width', 'marker_color' );
+
+/**
+ * Accepted forms of the map_name, place_id, height, width and marker_color attributes, written by the abilities.
+ */
+const IDENTIFIER_PATTERN   = '^[A-Za-z0-9_-]+$';
+const DIMENSION_PATTERN    = '^[0-9]+(\\.[0-9]+)?(px|%|em|rem|vh|vw|vmin|vmax|svh|lvh|dvh)?$';
+const MARKER_COLOR_PATTERN = '^(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)$';
+
+/**
  * Prefix for auto-generated map names (egm-map-1, egm-map-2, ...).
  */
 const AUTO_MAP_NAME_PREFIX = 'egm-map-';
@@ -78,6 +90,38 @@ const KEY_TEST_SAMPLE_ADDRESS = 'Trafalgar Square, London, UK';
  * GitHub repository, "owner/repo", whose Releases the updater checks.
  */
 const UPDATER_GITHUB_REPO = 'headwalluk/easy-g-maps';
+
+/**
+ * Abilities API: category, ability names, capability and per-call bounds.
+ *
+ * Ability names and their input and output fields are public contracts; see
+ * docs/developers/abilities.md.
+ */
+const ABILITY_CATEGORY             = 'easy-g-maps';
+const ABILITY_GET_CONFIGURATION    = 'easy-g-maps/get-configuration';
+const ABILITY_FIND_MAPS            = 'easy-g-maps/find-maps';
+const ABILITY_LIST_MAPS            = 'easy-g-maps/list-maps';
+const ABILITY_BUILD_MAP_MARKUP     = 'easy-g-maps/build-map-markup';
+const ABILITY_ADD_MAP              = 'easy-g-maps/add-map';
+const ABILITY_UPDATE_MAP           = 'easy-g-maps/update-map';
+const ABILITY_REMOVE_MAP           = 'easy-g-maps/remove-map';
+const ABILITIES_DEFAULT_CAPABILITY = 'edit_posts';
+const ABILITIES_FIND_LIMIT_DEFAULT = 50;
+const ABILITIES_FIND_LIMIT_MAX     = 200;
+const ABILITIES_FIND_SCAN_MAX      = 1000;
+const ABILITIES_TEXT_MAX_LENGTH    = 500;
+
+/**
+ * Post types with an editor and an admin screen whose content is never a page body.
+ */
+const MAP_EXCLUDED_POST_TYPES = array( 'revision', 'wp_navigation' );
+
+/**
+ * Map formats in post content, as the abilities name them.
+ */
+const MAP_FORMAT_BLOCK     = 'block';
+const MAP_FORMAT_SHORTCODE = 'shortcode';
+const MAP_FORMAT_AUTO      = 'auto';
 
 /**
  * Script and style handles. Public contracts once released.
